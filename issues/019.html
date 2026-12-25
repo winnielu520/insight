@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反公地悲剧 · DNA #019 · 每日洞见存档</title>
+<style>
+:root{
+  --bg:#F6F5F2; --panel:#FFFFFF; --ink:#1F1E1B; --ink2:#3B3934; --muted:#77736B;
+  --line:#E4E1DA; --line2:#D3CFC6; --accent:#2B2A27;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;
+  font-feature-settings:"kern";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8a857b;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.12em;font-weight:600}
+.brand small{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--muted);margin-left:10px;font-weight:400}
+.head-meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* index */
+.intro{padding:56px 0 36px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:0 0 10px;letter-spacing:.04em}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;padding-bottom:72px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#eceae5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .thumb{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 30px -16px rgba(0,0,0,.4)}
+.thumb .badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#222;font-size:11px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;line-height:1.5;font-variant-numeric:tabular-nums}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:16px 0 6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .meta .dna-tag{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:11.5px;letter-spacing:.08em;line-height:1.7}
+.card .field{font-size:13px;color:var(--muted);margin-top:2px}
+.nw{white-space:nowrap}
+.card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.card h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px;letter-spacing:.02em}
+.card .hook{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:22px}
+
+/* detail */
+.issue-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.issue-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.issue-nav a,.issue-nav span.disabled{font-size:14px;color:var(--ink2);white-space:nowrap}
+.issue-nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.issue-nav span.disabled{color:#B5B1A8}
+.pn{display:flex;gap:22px;align-items:center}
+.pn .mid{color:var(--line2)}
+.back{font-family:var(--serif);letter-spacing:.08em}
+
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding-top:36px;padding-bottom:64px;align-items:start}
+.viewer{position:sticky;top:80px}
+.viewer-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.viewer-bar a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.viewer-bar a:hover{color:var(--ink)}
+.frame{height:calc(100vh - 124px);min-height:420px;overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#ECEAE5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 30px -20px rgba(0,0,0,.4);scrollbar-width:thin}
+.frame img{width:100%;height:auto;cursor:zoom-in}
+.viewer-bar .mobile-only{display:none}
+
+.content{min-width:0}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kicker .dna-no{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em}
+.title{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:12px 0 6px;letter-spacing:.03em}
+.subtitle{margin:0;color:var(--ink2);font-size:15px}
+.sec{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sec-label h2{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--muted);margin:0}
+.sec-label .note{font-size:12px;color:#9a958c}
+
+.prose{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose .lead{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin:0 0 1.2em;letter-spacing:.02em}
+.prose h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.9em 0 .7em;letter-spacing:.04em}
+.prose h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line2);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.25em 0;padding-left:.2em}
+.prose li::marker{color:#9a958c}
+.prose strong{font-weight:700}
+.prose .signoff{text-align:right;color:var(--ink2);margin-top:1.6em;font-family:var(--serif);letter-spacing:.04em}
+
+.dna{margin:0;display:grid;grid-template-columns:6.2em 1fr;column-gap:18px}
+.dna dt{font-size:14px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);letter-spacing:.06em}
+.dna dd{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink2)}
+.hex{white-space:nowrap}
+.sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .1em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.6)}
+.hex code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+
+.sources{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9;color:var(--ink2)}
+.sources li{margin:.3em 0;padding-left:.2em}
+.sources li::marker{color:#9a958c;font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{gap:32px}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .detail{grid-template-columns:1fr;gap:36px;padding-top:24px}
+  .viewer{position:static}
+  .frame{height:68vh;min-height:320px}
+  .viewer-bar .desktop-only{display:none}
+  .viewer-bar .mobile-only{display:inline}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .intro{padding:36px 0 26px}
+  .intro h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h2{font-size:18px}
+  .card .hook{font-size:13px}
+  .card .meta{font-size:12px;gap:3px 8px;margin-top:12px}
+
+  .title{font-size:30px}
+  .prose{font-size:16px}
+  .prose .lead{font-size:20px}
+  .dna{grid-template-columns:1fr;row-gap:0}
+  .dna dt{border-top:1px solid var(--line);padding:14px 0 2px;font-weight:600;color:var(--ink)}
+  .dna dd{border-top:0;padding:0 0 12px}
+  .issue-nav .wrap{height:50px}
+  .pn{gap:12px}
+  .issue-nav a,.issue-nav span.disabled{font-size:13px}
+  .site-foot .wrap{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="issue-nav"><div class="wrap">
+  <a class="back" href="../index.html">← 返回目录</a>
+  <div class="pn"><a href="018.html" title="2026-12-23 回归均值">← 上一期 #018</a><span class="mid">|</span><a href="020.html" title="2026-12-25 高利用率悖论">下一期 #020 →</a></div>
+</div></nav>
+<main class="wrap detail">
+  <aside class="viewer">
+    <div class="viewer-bar"><span>长图 · 1080×6081</span>
+      <a class="desktop-only" href="../images/2026-12-24-反公地悲剧-long.png" target="_blank" rel="noopener">点击图片查看原图 ↗</a>
+      <a class="mobile-only" href="../images/2026-12-24-反公地悲剧-long.png" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="frame"><a href="../images/2026-12-24-反公地悲剧-long.png" target="_blank" rel="noopener" title="点击查看原图"><img src="../images/2026-12-24-反公地悲剧-long.png" alt="2026-12-24 反公地悲剧 完整长图" width="1080" height="6081"></a></div>
+  </aside>
+  <article class="content">
+    <div class="kicker"><span class="dna-no">DNA #019</span><time datetime="2026-12-24">2026-12-24</time><span>领域：经济学 / 法学</span></div>
+    <h1 class="title">反公地悲剧</h1>
+
+    <section class="sec" id="body">
+      <div class="sec-label"><h2>正文</h2></div>
+      <div class="prose">
+<p class="lead">权利切得太碎时，人人都能说不，结果常常是谁也用不了。</p>
+<h3>它挑战了什么假设</h3>
+<p>人们常以为，产权分得越清楚、落到越多人手里，资源就越容易被用起来。苏联解体后的莫斯科却出现过相反的景象：许多临街店面空着，门外的街边货亭却摆满了货。</p>
+<p>常识默认，只要有人想开店，空着的店面就该很快被租出去。</p>
+<p><strong>当太多人各自握有否决权，资源往往不是被抢光，而是被闲置。</strong></p>
+<h3>为什么成立</h3>
+<p>迈克尔·赫勒在《哈佛法律评论》1998 年第 111 卷第 3 期发表《反公地的悲剧：从马克思到市场的产权转型》。他指出，公地悲剧是太多人能用、没人能拦，资源被过度消耗；反公地（anticommons，太多人各自握有排除他人使用的权利）则是它的镜像：太多人能拦、没人能单独使用，资源容易闲置。</p>
+<p>赫勒描述，一间典型的莫斯科店面里，出售权可能在一方手里，收取售价的权利在另一方，出租、收取租金、占用、决定用途的权利又分属其他权利人。想开店的人，必须把这些权利人的同意一一收齐。店面空着，权利人其实都在受损，却仍然谈不拢。</p>
+<p>门外的货亭能开起来，并不是因为需求只在街边。赫勒写到，货亭经营者往往在事后与地方上握有权利的人私下达成协议，绕开了那套分散的店面权利。</p>
+<p>詹姆斯·布坎南与 Yong Yoon 在《法律与经济学杂志》2000 年第 43 卷第 1 期给出了形式化的说明：公地与反公地在结构上对称，一个走向过度使用，一个走向利用不足。</p>
+<h3>解释力</h3>
+<ul>
+  <li><strong>莱茵河上的收费城堡</strong>：赫勒在《困局经济学》（英文原名 The Gridlock Economy，2008）中回顾，13 世纪神圣罗马帝国势力衰弱后，德意志贵族沿莱茵河两岸修建城堡，向过往商船非法收取过路费。收费的城堡越来越多，走水路越来越不划算，船夫们后来不愿再走这条河。每一座城堡都能拦一下，叠在一起就把整条商路拖垮了。</li>
+  <li><strong>生物医学里的专利碎片</strong>：赫勒与丽贝卡·艾森伯格在《科学》1998 年第 280 卷第 5364 期提出，基因片段等上游研究成果如果被分别授予许多专利，后来者要做出一种药或一项检测，就得向许多权利人逐一取得许可。专利本来用来鼓励发明，切得太碎时，也可能让有用的产品更难出现。</li>
+</ul>
+<h3>预测力</h3>
+<ul>
+  <li>下次看到一件事明明有需求，却长期空着、推不动，先数一数：有多少互不隶属的人或机构，各自都能说“不”。这样的否决点越多，越应该预期它继续闲置。</li>
+  <li>判断一项改革能不能盘活资源，不要只看产权是否清楚，还要看真正使用它需要几方点头。需要点头的一方越多，越要预期谈拢得很慢。</li>
+  <li>反过来，如果能把分散的权利收拢到一个能拍板的主体，或者建立统一许可的安排，闲置更可能被打开。</li>
+</ul>
+<h3>结尾</h3>
+<p>把钥匙分给太多人，门有时反而一直锁着。</p>
+<p class="signoff">—— winnielu</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dna">
+      <div class="sec-label"><h2>视觉 DNA</h2></div>
+      <dl class="dna">
+      <dt>参考来源</dt>
+      <dd>① 中世纪与近代契约、特许状上的火漆封印：一枚封印代表一位有权同意或否决的人，多枚封印并列表示多方共同签署；② 红色丝带装订的契据与档案卷宗（丝带穿过蜡封，把多页文书拴在一起）；③ 19 世纪风俗油画的冬季街景笔触，以及旧契据的双线边框与角饰。</dd>
+      <dt>我的转化</dt>
+      <dd>不仿古做一张契约复制品，而是把“每一方否决权”变成右侧页边的一条酒红丝带，丝带上五个小节标题旁各压一枚火漆封印，越往下封印越多地叠在同一条丝带上，像一份被越来越多人盖章的契据；最后一枚封印上留一道细裂纹，暗示被太多封印锁住的文书。整页外围是契据式双线框和四角小折角。主插图用厚涂油画表现挂满挂锁的空店面与门外摆满货的小货亭，门槛上还有一张压着几枚火漆的羊皮纸，和页边封印互相呼应。</dd>
+      <dt>风格流派</dt>
+      <dd>火漆封印契据 × 红丝带档案卷宗 × 厚涂冬季风俗油画的暖羊皮纸长图；纸面带细颗粒，靠右侧丝带、封印和双线契据框建立秩序，气质温厚、有文书与封缄的手感。</dd>
+      <dt>配色</dt>
+      <dd>羊皮纸 <span class="hex"><i class="sw" style="background:#F1E6D2"></i><code>#F1E6D2</code></span>、深酒红 <span class="hex"><i class="sw" style="background:#4A1C20"></i><code>#4A1C20</code></span>、封印红 <span class="hex"><i class="sw" style="background:#9A3036"></i><code>#9A3036</code></span>（暗部 <span class="hex"><i class="sw" style="background:#6E1F24"></i><code>#6E1F24</code></span>）、框线酒红 <span class="hex"><i class="sw" style="background:#6E2A2E"></i><code>#6E2A2E</code></span>、正文深褐 <span class="hex"><i class="sw" style="background:#3A2C26"></i><code>#3A2C26</code></span>、标题褐 <span class="hex"><i class="sw" style="background:#3B211C"></i><code>#3B211C</code></span>、旧纸边 <span class="hex"><i class="sw" style="background:#C9B28E"></i><code>#C9B28E</code></span>、辅助褐 <span class="hex"><i class="sw" style="background:#6B5144"></i><code>#6B5144</code></span> / <span class="hex"><i class="sw" style="background:#7A5A48"></i><code>#7A5A48</code></span>、浅羊皮 <span class="hex"><i class="sw" style="background:#F6EBDA"></i><code>#F6EBDA</code></span>。</dd>
+      <dt>标题字体</dt>
+      <dd>小赖字体 Xiaolai Regular（圆润、略带手写温度的楷意字体，像契据上的手书标题），大标题四行：前两行深褐 80px，第二行右移 78px；后两行封印红 80px，“结果常常是”左起 156px，“谁也用不了。”右对齐并加一道细下划线；小标题同字体 50px；报头、金句、列表标签、结尾句、署名与页脚左侧同字体。</dd>
+      <dt>正文字体</dt>
+      <dd>昭源宋体 Chiron Sung HK Regular 34px、行高 1.92、字距 .02em；英文眉题、日期与小节编号用 IBM Plex Mono Medium。</dd>
+      <dt>版式</dt>
+      <dd>1080px 宽；右侧 168px 为丝带封印页边，正文左起 84px、右留白 196px 的单栏；外围双线契据框与四角折角；顶部报头（左“每日洞见”，右日期）下接封印红英文眉题与四行错落大标题；标题下为浅色卡纸装裱、轻微旋转的全宽主插图，右下角压一枚火漆封印，图下两条图注；小标题为“细框编号 + 手书标题 + 虚线延伸”；关键句为浅羊皮底、双细线上下边、左侧一枚小火漆的横框，手书封印红字；列表用虚线横线分隔，符号为挂着小火漆的纸签；结尾句做成深酒红实底框、内嵌浅金细线、米白手书字居中；页脚深酒红底压封印红顶线，左 winnielu，右“每日洞见 · 2026-12-24 · DNA #019”。</dd>
+      <dt>插图画法</dt>
+      <dd>AI 生成的厚涂油画（可见笔触，羊皮纸色、酒红、深胡桃木与雪影冷灰），无任何文字。画面左侧是一扇被铁链和许多大小不一的挂锁锁住的旧木店门，玻璃后货架空着；右侧是一座积雪顶棚下摆满货物的小木货亭；左下门槛上摊着一张羊皮纸，上面压着几枚红色火漆。置于大标题下方、正文之前。丝带、火漆封印、纸签、角饰与边框由 SVG/CSS 代码绘制。</dd>
+      </dl>
+    </section>
+
+    <section class="sec" id="sources">
+      <div class="sec-label"><h2>出处</h2></div>
+      <ol class="sources">
+      <li>Heller, Harvard Law Review 111(3) (1998)</li>
+      <li>Buchanan &amp; Yoon, Journal of Law and Economics 43(1) (2000)</li>
+      <li>Heller, The Gridlock Economy (2008)</li>
+      <li>Heller &amp; Eisenberg, Science 280(5364) (1998)</li>
+      </ol>
+    </section>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>winnielu</span><span>每日洞见 · 2026-12-24 · DNA #019</span></div></footer>
+</body>
+</html>

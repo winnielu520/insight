@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布雷斯悖论 · DNA #003 · 每日洞见存档</title>
+<style>
+:root{
+  --bg:#F6F5F2; --panel:#FFFFFF; --ink:#1F1E1B; --ink2:#3B3934; --muted:#77736B;
+  --line:#E4E1DA; --line2:#D3CFC6; --accent:#2B2A27;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;
+  font-feature-settings:"kern";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8a857b;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.12em;font-weight:600}
+.brand small{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--muted);margin-left:10px;font-weight:400}
+.head-meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* index */
+.intro{padding:56px 0 36px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:0 0 10px;letter-spacing:.04em}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;padding-bottom:72px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#eceae5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .thumb{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 30px -16px rgba(0,0,0,.4)}
+.thumb .badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#222;font-size:11px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;line-height:1.5;font-variant-numeric:tabular-nums}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:16px 0 6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .meta .dna-tag{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:11.5px;letter-spacing:.08em;line-height:1.7}
+.card .field{font-size:13px;color:var(--muted);margin-top:2px}
+.nw{white-space:nowrap}
+.card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.card h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px;letter-spacing:.02em}
+.card .hook{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:22px}
+
+/* detail */
+.issue-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.issue-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.issue-nav a,.issue-nav span.disabled{font-size:14px;color:var(--ink2);white-space:nowrap}
+.issue-nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.issue-nav span.disabled{color:#B5B1A8}
+.pn{display:flex;gap:22px;align-items:center}
+.pn .mid{color:var(--line2)}
+.back{font-family:var(--serif);letter-spacing:.08em}
+
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding-top:36px;padding-bottom:64px;align-items:start}
+.viewer{position:sticky;top:80px}
+.viewer-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.viewer-bar a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.viewer-bar a:hover{color:var(--ink)}
+.frame{height:calc(100vh - 124px);min-height:420px;overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#ECEAE5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 30px -20px rgba(0,0,0,.4);scrollbar-width:thin}
+.frame img{width:100%;height:auto;cursor:zoom-in}
+.viewer-bar .mobile-only{display:none}
+
+.content{min-width:0}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kicker .dna-no{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em}
+.title{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:12px 0 6px;letter-spacing:.03em}
+.subtitle{margin:0;color:var(--ink2);font-size:15px}
+.sec{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sec-label h2{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--muted);margin:0}
+.sec-label .note{font-size:12px;color:#9a958c}
+
+.prose{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose .lead{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin:0 0 1.2em;letter-spacing:.02em}
+.prose h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.9em 0 .7em;letter-spacing:.04em}
+.prose h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line2);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.25em 0;padding-left:.2em}
+.prose li::marker{color:#9a958c}
+.prose strong{font-weight:700}
+.prose .signoff{text-align:right;color:var(--ink2);margin-top:1.6em;font-family:var(--serif);letter-spacing:.04em}
+
+.dna{margin:0;display:grid;grid-template-columns:6.2em 1fr;column-gap:18px}
+.dna dt{font-size:14px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);letter-spacing:.06em}
+.dna dd{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink2)}
+.hex{white-space:nowrap}
+.sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .1em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.6)}
+.hex code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+
+.sources{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9;color:var(--ink2)}
+.sources li{margin:.3em 0;padding-left:.2em}
+.sources li::marker{color:#9a958c;font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{gap:32px}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .detail{grid-template-columns:1fr;gap:36px;padding-top:24px}
+  .viewer{position:static}
+  .frame{height:68vh;min-height:320px}
+  .viewer-bar .desktop-only{display:none}
+  .viewer-bar .mobile-only{display:inline}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .intro{padding:36px 0 26px}
+  .intro h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h2{font-size:18px}
+  .card .hook{font-size:13px}
+  .card .meta{font-size:12px;gap:3px 8px;margin-top:12px}
+
+  .title{font-size:30px}
+  .prose{font-size:16px}
+  .prose .lead{font-size:20px}
+  .dna{grid-template-columns:1fr;row-gap:0}
+  .dna dt{border-top:1px solid var(--line);padding:14px 0 2px;font-weight:600;color:var(--ink)}
+  .dna dd{border-top:0;padding:0 0 12px}
+  .issue-nav .wrap{height:50px}
+  .pn{gap:12px}
+  .issue-nav a,.issue-nav span.disabled{font-size:13px}
+  .site-foot .wrap{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="issue-nav"><div class="wrap">
+  <a class="back" href="../index.html">← 返回目录</a>
+  <div class="pn"><a href="002.html" title="2026-12-08 鲍莫尔成本病（重做版）">← 上一期 #002</a><span class="mid">|</span><a href="004.html" title="2026-12-10 合意困难">下一期 #004 →</a></div>
+</div></nav>
+<main class="wrap detail">
+  <aside class="viewer">
+    <div class="viewer-bar"><span>长图 · 1080×7841</span>
+      <a class="desktop-only" href="../images/2026-12-09-braess-long.png" target="_blank" rel="noopener">点击图片查看原图 ↗</a>
+      <a class="mobile-only" href="../images/2026-12-09-braess-long.png" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="frame"><a href="../images/2026-12-09-braess-long.png" target="_blank" rel="noopener" title="点击查看原图"><img src="../images/2026-12-09-braess-long.png" alt="2026-12-09 布雷斯悖论 完整长图" width="1080" height="7841"></a></div>
+  </aside>
+  <article class="content">
+    <div class="kicker"><span class="dna-no">DNA #003</span><time datetime="2026-12-09">2026-12-09</time><span>领域：博弈论 / 交通网络</span></div>
+    <h1 class="title">布雷斯悖论</h1>
+
+    <section class="sec" id="body">
+      <div class="sec-label"><h2>正文</h2></div>
+      <div class="prose">
+<p class="lead">多修一条路，可能让所有人都更堵。</p>
+<h3>它挑战了什么假设</h3>
+<p>上下班堵车，最直觉的办法是多修路：路多了，车就分散了，每个人都能快一点。</p>
+<p>这个想法背后有个假设：多给司机一个选择，最坏也就是没人用，不会让情况变糟。</p>
+<p>德国数学家迪特里希·布雷斯（Dietrich Braess）用一个只有四个路口的小模型说明：这个假设可能是错的。</p>
+<h3>为什么成立</h3>
+<p>布雷斯的论文题为《论交通规划中的一个悖论》（Über ein Paradoxon aus der Verkehrsplanung），1968 年发表在德国期刊《Unternehmensforschung》上；2005 年，他与纳格尼（Anna Nagurney）、瓦科尔宾格（Tina Wakolbinger）把它译成英文，刊于《Transportation Science》。</p>
+<p>关键在于：一条路要走多久，取决于有多少人在走。</p>
+<ul>
+  <li>每个司机都挑对自己最快的路，这很合理。</li>
+  <li>新路一开，看起来更快，很多人涌过去。</li>
+  <li>涌进来的车，又把新路两头连着的路段挤慢了。</li>
+  <li>最后谁也换不到更快的路，人人都比修路前更慢。</li>
+</ul>
+<p>博弈论把这种状态叫纳什均衡（每个人都没法单独换个选择让自己更好）。均衡只保证没人想换，不保证大家都好。</p>
+<p><strong>每个人都做了对自己最好的选择，加在一起，却可能对所有人都更糟。</strong></p>
+<h3>解释力</h3>
+<p><strong>弹簧和绳子。</strong> 1991 年，科恩（Joel Cohen）和霍洛维茨（Paul Horowitz）在《自然》发表论文：一个由弹簧和绳子串起来的吊架，剪断中间一根绳子，挂着的重物反而升高了。原理和布雷斯的路网相同：少了这根绳子，两根弹簧从一前一后各吊全部重量，变成并排各吊一半。</p>
+<p><strong>城市里的“坏路”。</strong> 2008 年《物理评论快报》一项研究（作者 Hyejin Youn、Michael Gastner、Hawoong Jeong）用波士顿、伦敦、纽约的主干道做模拟，发现在设定的车流下，波士顿有 6 段路、伦敦有 7 段、纽约有 12 段，关掉其中任何一段，司机的总耗时反而会减少。</p>
+<p><strong>新路很快又堵上。</strong> 迪朗东（Gilles Duranton）和特纳（Matthew Turner）2011 年在《美国经济评论》发表研究，用 1983—2003 年美国城市的数据发现：高速公路车道里程增加多少，车辆行驶里程就大致同比例增加多少。这是另一种机制（新路会吸引来新的车），但同样说明：光靠加路，很难解决拥堵。</p>
+<h3>预测力</h3>
+<p>布雷斯悖论给出一个可以检验的判断：</p>
+<p><strong>在已经拥挤、司机各自选路的路网里，关掉某些路段，整体通行时间可能不变，甚至变短。</strong></p>
+<ul>
+  <li>最可能“帮倒忙”的，是那种把车流引向本来就拥挤路段的捷径。</li>
+  <li>如果车辆由统一调度、按整体最优分配路线，多出来的路就不会让总耗时变长，悖论随之消失。</li>
+</ul>
+<h3>结尾</h3>
+<p>下次觉得“多一个选择总没坏处”，先问一句：别人也会这么选吗？</p>
+<p class="signoff">—— winnielu</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dna">
+      <div class="sec-label"><h2>视觉 DNA</h2></div>
+      <dl class="dna">
+      <dt>参考来源</dt>
+      <dd>① 哈里·贝克（Harry Beck）1933 年伦敦地铁示意图的语言：线路只走竖直和 45°，换乘站画成胶囊环；② 马蒂斯晚期剪纸（gouache découpés）：用剪出来的平面色块造形；③ 当代深色模式的 App 界面：深底、大圆角卡片、彩色状态标记。</dd>
+      <dt>我的转化</dt>
+      <dd>地铁图的语法不用来画地图，而是用来讲故事。左侧琥珀、青绿两条线贯穿全文，每个小标题是一个“换乘站”。到“为什么成立”时，一条洋红 45° 捷径把两条线连起来，捷径两头的路段立刻变成洋红虚线的“堵车段”，这就是布雷斯悖论的结构本身。到“预测力”时，同一条捷径变成半透明虚线加路障，两条线也恢复通畅，和旁边的“封路”插图对齐。剪纸的手法则转成俯视的城市纸艺：两张图是同一座城，一张捷径堵死，一张封路后顺畅，构成前后对照。机制四步做成 2×2 的路况卡片，节点颜色从青绿（正常）变成洋红（拥堵），最后一张是实心洋红点。两条预测做成描边卡片：洋红代表“帮倒忙的捷径”，青绿代表“统一调度”。</dd>
+      <dt>风格流派</dt>
+      <dd>交通示意图 × 剪纸城市俯视插画 × 深色界面卡片的夜间长图。</dd>
+      <dt>配色</dt>
+      <dd>夜海军蓝底 <span class="hex"><i class="sw" style="background:#141E30"></i><code>#141E30</code></span>、卡片蓝 <span class="hex"><i class="sw" style="background:#1D2940"></i><code>#1D2940</code></span>、米白文字 <span class="hex"><i class="sw" style="background:#EDE7DA"></i><code>#EDE7DA</code></span>、正文 <span class="hex"><i class="sw" style="background:#D9D4C8"></i><code>#D9D4C8</code></span>、辅助灰蓝 <span class="hex"><i class="sw" style="background:#8E98AB"></i><code>#8E98AB</code></span>、琥珀线 <span class="hex"><i class="sw" style="background:#E9A03B"></i><code>#E9A03B</code></span>、青绿线 <span class="hex"><i class="sw" style="background:#3FA79B"></i><code>#3FA79B</code></span>、拥堵洋红 <span class="hex"><i class="sw" style="background:#E0457B"></i><code>#E0457B</code></span>。</dd>
+      <dt>标题字体</dt>
+      <dd>HarmonyOS Sans SC Black（鸿蒙黑体 Black，导视牌般的几何黑体），大标题 132px/84px 叠压在主插图的渐隐处，“更堵”二字洋红。</dd>
+      <dt>正文字体</dt>
+      <dd>HarmonyOS Sans SC Regular，35px、行高 1.86；日期编号用 Barlow Condensed SemiBold。</dd>
+      <dt>版式</dt>
+      <dd>深色底；正文栏左边留 230px 放双线路线图，右边留 80px。小标题 62px，对齐左侧换乘站胶囊；案例标签“弹簧和绳子。”等做成琥珀色胶囊标签；金句做成圆角深色卡片，顶边是琥珀、洋红、青绿三段色条；终点站是实心米白胶囊；页脚用细分隔线。</dd>
+      <dt>插图画法</dt>
+      <dd>AI 生成的剪纸拼贴（层叠纸片、柔和投影、纸纤维质感），从正上方俯视。主图在顶部全宽渐隐：洋红新桥连接两条路，桥上和桥两头连着的路段挤满车，另一半路几乎是空的。第二张图在预测力，向右出血：同一座城，桥两端放了路障，车辆均匀分布在两条路上。路线图和图标由 SVG 代码绘制。</dd>
+      </dl>
+    </section>
+
+    <section class="sec" id="sources">
+      <div class="sec-label"><h2>出处</h2></div>
+      <ol class="sources">
+      <li>Braess, Unternehmensforschung 12 (1968)</li>
+      <li>英译 Braess, Nagurney &amp; Wakolbinger, Transportation Science 39 (2005)</li>
+      <li>Cohen &amp; Horowitz, Nature 352 (1991)</li>
+      <li>Youn, Gastner &amp; Jeong, Physical Review Letters 101 (2008)</li>
+      <li>Duranton &amp; Turner, American Economic Review 101(6) (2011)</li>
+      </ol>
+    </section>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>winnielu</span><span>每日洞见 · 2026-12-09 · DNA #003</span></div></footer>
+</body>
+</html>

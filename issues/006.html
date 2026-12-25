@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代价信号 · DNA #006 · 每日洞见存档</title>
+<style>
+:root{
+  --bg:#F6F5F2; --panel:#FFFFFF; --ink:#1F1E1B; --ink2:#3B3934; --muted:#77736B;
+  --line:#E4E1DA; --line2:#D3CFC6; --accent:#2B2A27;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;
+  font-feature-settings:"kern";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8a857b;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.12em;font-weight:600}
+.brand small{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--muted);margin-left:10px;font-weight:400}
+.head-meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* index */
+.intro{padding:56px 0 36px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:0 0 10px;letter-spacing:.04em}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;padding-bottom:72px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#eceae5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .thumb{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 30px -16px rgba(0,0,0,.4)}
+.thumb .badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#222;font-size:11px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;line-height:1.5;font-variant-numeric:tabular-nums}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:16px 0 6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .meta .dna-tag{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:11.5px;letter-spacing:.08em;line-height:1.7}
+.card .field{font-size:13px;color:var(--muted);margin-top:2px}
+.nw{white-space:nowrap}
+.card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.card h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px;letter-spacing:.02em}
+.card .hook{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:22px}
+
+/* detail */
+.issue-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.issue-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.issue-nav a,.issue-nav span.disabled{font-size:14px;color:var(--ink2);white-space:nowrap}
+.issue-nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.issue-nav span.disabled{color:#B5B1A8}
+.pn{display:flex;gap:22px;align-items:center}
+.pn .mid{color:var(--line2)}
+.back{font-family:var(--serif);letter-spacing:.08em}
+
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding-top:36px;padding-bottom:64px;align-items:start}
+.viewer{position:sticky;top:80px}
+.viewer-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.viewer-bar a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.viewer-bar a:hover{color:var(--ink)}
+.frame{height:calc(100vh - 124px);min-height:420px;overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#ECEAE5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 30px -20px rgba(0,0,0,.4);scrollbar-width:thin}
+.frame img{width:100%;height:auto;cursor:zoom-in}
+.viewer-bar .mobile-only{display:none}
+
+.content{min-width:0}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kicker .dna-no{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em}
+.title{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:12px 0 6px;letter-spacing:.03em}
+.subtitle{margin:0;color:var(--ink2);font-size:15px}
+.sec{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sec-label h2{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--muted);margin:0}
+.sec-label .note{font-size:12px;color:#9a958c}
+
+.prose{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose .lead{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin:0 0 1.2em;letter-spacing:.02em}
+.prose h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.9em 0 .7em;letter-spacing:.04em}
+.prose h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line2);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.25em 0;padding-left:.2em}
+.prose li::marker{color:#9a958c}
+.prose strong{font-weight:700}
+.prose .signoff{text-align:right;color:var(--ink2);margin-top:1.6em;font-family:var(--serif);letter-spacing:.04em}
+
+.dna{margin:0;display:grid;grid-template-columns:6.2em 1fr;column-gap:18px}
+.dna dt{font-size:14px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);letter-spacing:.06em}
+.dna dd{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink2)}
+.hex{white-space:nowrap}
+.sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .1em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.6)}
+.hex code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+
+.sources{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9;color:var(--ink2)}
+.sources li{margin:.3em 0;padding-left:.2em}
+.sources li::marker{color:#9a958c;font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{gap:32px}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .detail{grid-template-columns:1fr;gap:36px;padding-top:24px}
+  .viewer{position:static}
+  .frame{height:68vh;min-height:320px}
+  .viewer-bar .desktop-only{display:none}
+  .viewer-bar .mobile-only{display:inline}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .intro{padding:36px 0 26px}
+  .intro h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h2{font-size:18px}
+  .card .hook{font-size:13px}
+  .card .meta{font-size:12px;gap:3px 8px;margin-top:12px}
+
+  .title{font-size:30px}
+  .prose{font-size:16px}
+  .prose .lead{font-size:20px}
+  .dna{grid-template-columns:1fr;row-gap:0}
+  .dna dt{border-top:1px solid var(--line);padding:14px 0 2px;font-weight:600;color:var(--ink)}
+  .dna dd{border-top:0;padding:0 0 12px}
+  .issue-nav .wrap{height:50px}
+  .pn{gap:12px}
+  .issue-nav a,.issue-nav span.disabled{font-size:13px}
+  .site-foot .wrap{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="issue-nav"><div class="wrap">
+  <a class="back" href="../index.html">← 返回目录</a>
+  <div class="pn"><a href="005.html" title="2026-12-15 谢林隔离模型">← 上一期 #005</a><span class="mid">|</span><a href="007.html" title="2026-12-12 康威定律">下一期 #007 →</a></div>
+</div></nav>
+<main class="wrap detail">
+  <aside class="viewer">
+    <div class="viewer-bar"><span>长图 · 1080×4140</span>
+      <a class="desktop-only" href="../images/2026-12-11-handicap-long.png" target="_blank" rel="noopener">点击图片查看原图 ↗</a>
+      <a class="mobile-only" href="../images/2026-12-11-handicap-long.png" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="frame"><a href="../images/2026-12-11-handicap-long.png" target="_blank" rel="noopener" title="点击查看原图"><img src="../images/2026-12-11-handicap-long.png" alt="2026-12-11 代价信号 完整长图" width="1080" height="4140"></a></div>
+  </aside>
+  <article class="content">
+    <div class="kicker"><span class="dna-no">DNA #006</span><time datetime="2026-12-11">2026-12-11</time><span>领域：进化生物学</span></div>
+    <h1 class="title">代价信号</h1>
+
+    <section class="sec" id="body">
+      <div class="sec-label"><h2>正文</h2></div>
+      <div class="prose">
+<p class="lead">越难负担的信号，越可能说真话。</p>
+<h3>它挑战了什么假设</h3>
+<p>人们常觉得夸张的外表是浪费，甚至是骗人的包装：孔雀那一屏大尾巴拖累逃跑，却偏偏被雌鸟选中。常识的判断是，自然选择会去掉累赘，漂亮只是多余的装饰；谁花得多，谁就更像在吹牛。</p>
+<h3>为什么成立</h3>
+<p>以色列生物学家扎哈维（Amotz Zahavi）1975 年在《理论生物学杂志》提出<strong>代价信号</strong>（handicap principle，也译作“累赘原理”）：正因为尾巴又重又显眼，只有身体真正强的雄鸟才养得起；弱的雄鸟硬撑，会先死在捕食者嘴里。于是这件“累赘”反而成了可靠的质检标签——它公开考验负担能力。</p>
+<p>1990 年，格拉芬（Alan Grafen）在同一期刊用模型证明：当撒谎的代价高于老实的代价时，这种看似浪费的信号可以在进化上站得住。孔雀并不是在炫耀审美，而是在公开自己的负担能力。</p>
+<p><strong>累赘不是漏洞，是防伪。</strong></p>
+<p>这套逻辑把“看起来不理性”的夸张性状，重新解释成个体层面的质检装置：不是群体为了好看才保留尾巴，而是每个雌鸟都在用高门槛过滤骗子。</p>
+<h3>解释力</h3>
+<p><strong>求偶装饰。</strong> 皮特里等人 1991 年在《动物行为》记录：尾巴眼斑更多的雄孔雀，更容易被雌鸟选中。眼斑多意味着养尾巴的成本更高，也更难伪装；雌鸟等于在挑“付得起广告费”的个体。</p>
+<p><strong>人类信用。</strong> 烧钱广告、超长学历、昂贵的入会仪式，往往不是为了直接生产价值，而是让“假装有实力”变得很贵。谁付得起公开的代价，谁的承诺更难造假。便宜的口号人人会喊，贵的证明才会分流。</p>
+<h3>预测力</h3>
+<p>判断一条信号靠不靠谱，可以先问：<strong>假货要模仿它，成本会不会陡然升高？</strong> 成本几乎为零的点赞、口号、自拍滤镜，容易掺水；需要长期投入、公开可核验、失败会疼的信号，更接近真话。</p>
+<p>下次看到铺张的展示，先别急着骂浪费——先看它有没有把骗子挡在门外。能挡骗子的浪费，常常是信息，不是虚荣。</p>
+<p class="signoff">—— winnielu</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dna">
+      <div class="sec-label"><h2>视觉 DNA</h2></div>
+      <dl class="dna">
+      <dt>参考来源</dt>
+      <dd>① 中国金石拓片（黑墨压印在宣纸上的凹凸纹理）；② 博物标本签与侧栏登记；③ 孔雀尾与天平并置的自然史图版传统。</dd>
+      <dt>我的转化</dt>
+      <dd>拓片不拓碑文，改拓“代价”。主图把孔雀开屏和一架天平放在同一张拓片里：一盘是沉重的尾屏，一盘是瘦小的鸟身，倾斜本身就是 handicap。左侧标本栏贯穿全文，写的不是物种名，而是“标本 / 代价 / 信物 / 累赘”，让阅读变成一次取样。小标题前的朱红方印（验、真、力、测、结）是质检章，不是装饰章；金句做成墨底朱边的“鉴定条”，对应“防伪标签”。</dd>
+      <dt>风格流派</dt>
+      <dd>金石拓片 × 博物标本签的暖宣纸长图；靠拓印颗粒、侧栏与朱印建立秩序。</dd>
+      <dt>配色</dt>
+      <dd>宣纸米 <span class="hex"><i class="sw" style="background:#F2EBD9"></i><code>#F2EBD9</code></span>、拓墨 <span class="hex"><i class="sw" style="background:#1C1B19"></i><code>#1C1B19</code></span>、正文 <span class="hex"><i class="sw" style="background:#2A2824"></i><code>#2A2824</code></span>、朱红印 <span class="hex"><i class="sw" style="background:#B83A2D"></i><code>#B83A2D</code></span>、青灰侧标 <span class="hex"><i class="sw" style="background:#6A7F6B"></i><code>#6A7F6B</code></span>、暗金点缀 <span class="hex"><i class="sw" style="background:#C4A35A"></i><code>#C4A35A</code></span>、栏线 <span class="hex"><i class="sw" style="background:#C9BFA8"></i><code>#C9BFA8</code></span>。</dd>
+      <dt>标题字体</dt>
+      <dd>龙藏体 Long Cang（写经笔意），大标题约 92px，“越可能”朱红。</dd>
+      <dt>正文字体</dt>
+      <dd>Noto Serif CJK SC Regular 36px、行高约 1.95；加粗用 Noto Serif CJK Bold；侧栏与小标题用马善政楷书 MaShanZheng。</dd>
+      <dt>版式</dt>
+      <dd>1080px 宽；左侧 78px 标本栏贯穿；正文左起约 110px；主图在标题下全宽偏右，墨线框+淡朱投影；小标题带方印与虚线；金句墨底通栏；页脚双线，左马善政 winnielu，右“每日洞见 · 2026-12-11 · DNA #006”。</dd>
+      <dt>插图画法</dt>
+      <dd>AI 生成的拓片/铜版风自然史图（无文字）：孔雀开屏与天平，尾屏入重盘、小鸟入轻盘；少数眼斑点朱红矿物色。侧栏与方印由 HTML/CSS 绘制。</dd>
+      </dl>
+    </section>
+
+    <section class="sec" id="sources">
+      <div class="sec-label"><h2>出处</h2></div>
+      <ol class="sources">
+      <li>Zahavi, Journal of Theoretical Biology 53 (1975)</li>
+      <li>Grafen, Journal of Theoretical Biology 144 (1990)</li>
+      <li>Petrie, Halliday &amp; Sanders, Animal Behaviour 41(2) (1991)</li>
+      </ol>
+    </section>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>winnielu</span><span>每日洞见 · 2026-12-11 · DNA #006</span></div></footer>
+</body>
+</html>

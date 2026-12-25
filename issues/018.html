@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回归均值 · DNA #018 · 每日洞见存档</title>
+<style>
+:root{
+  --bg:#F6F5F2; --panel:#FFFFFF; --ink:#1F1E1B; --ink2:#3B3934; --muted:#77736B;
+  --line:#E4E1DA; --line2:#D3CFC6; --accent:#2B2A27;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;
+  font-feature-settings:"kern";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8a857b;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.12em;font-weight:600}
+.brand small{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--muted);margin-left:10px;font-weight:400}
+.head-meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* index */
+.intro{padding:56px 0 36px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:0 0 10px;letter-spacing:.04em}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;padding-bottom:72px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#eceae5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .thumb{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 30px -16px rgba(0,0,0,.4)}
+.thumb .badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#222;font-size:11px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;line-height:1.5;font-variant-numeric:tabular-nums}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:16px 0 6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .meta .dna-tag{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:11.5px;letter-spacing:.08em;line-height:1.7}
+.card .field{font-size:13px;color:var(--muted);margin-top:2px}
+.nw{white-space:nowrap}
+.card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.card h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px;letter-spacing:.02em}
+.card .hook{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:22px}
+
+/* detail */
+.issue-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.issue-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.issue-nav a,.issue-nav span.disabled{font-size:14px;color:var(--ink2);white-space:nowrap}
+.issue-nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.issue-nav span.disabled{color:#B5B1A8}
+.pn{display:flex;gap:22px;align-items:center}
+.pn .mid{color:var(--line2)}
+.back{font-family:var(--serif);letter-spacing:.08em}
+
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding-top:36px;padding-bottom:64px;align-items:start}
+.viewer{position:sticky;top:80px}
+.viewer-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.viewer-bar a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.viewer-bar a:hover{color:var(--ink)}
+.frame{height:calc(100vh - 124px);min-height:420px;overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#ECEAE5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 30px -20px rgba(0,0,0,.4);scrollbar-width:thin}
+.frame img{width:100%;height:auto;cursor:zoom-in}
+.viewer-bar .mobile-only{display:none}
+
+.content{min-width:0}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kicker .dna-no{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em}
+.title{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:12px 0 6px;letter-spacing:.03em}
+.subtitle{margin:0;color:var(--ink2);font-size:15px}
+.sec{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sec-label h2{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--muted);margin:0}
+.sec-label .note{font-size:12px;color:#9a958c}
+
+.prose{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose .lead{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin:0 0 1.2em;letter-spacing:.02em}
+.prose h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.9em 0 .7em;letter-spacing:.04em}
+.prose h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line2);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.25em 0;padding-left:.2em}
+.prose li::marker{color:#9a958c}
+.prose strong{font-weight:700}
+.prose .signoff{text-align:right;color:var(--ink2);margin-top:1.6em;font-family:var(--serif);letter-spacing:.04em}
+
+.dna{margin:0;display:grid;grid-template-columns:6.2em 1fr;column-gap:18px}
+.dna dt{font-size:14px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);letter-spacing:.06em}
+.dna dd{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink2)}
+.hex{white-space:nowrap}
+.sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .1em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.6)}
+.hex code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+
+.sources{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9;color:var(--ink2)}
+.sources li{margin:.3em 0;padding-left:.2em}
+.sources li::marker{color:#9a958c;font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{gap:32px}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .detail{grid-template-columns:1fr;gap:36px;padding-top:24px}
+  .viewer{position:static}
+  .frame{height:68vh;min-height:320px}
+  .viewer-bar .desktop-only{display:none}
+  .viewer-bar .mobile-only{display:inline}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .intro{padding:36px 0 26px}
+  .intro h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h2{font-size:18px}
+  .card .hook{font-size:13px}
+  .card .meta{font-size:12px;gap:3px 8px;margin-top:12px}
+
+  .title{font-size:30px}
+  .prose{font-size:16px}
+  .prose .lead{font-size:20px}
+  .dna{grid-template-columns:1fr;row-gap:0}
+  .dna dt{border-top:1px solid var(--line);padding:14px 0 2px;font-weight:600;color:var(--ink)}
+  .dna dd{border-top:0;padding:0 0 12px}
+  .issue-nav .wrap{height:50px}
+  .pn{gap:12px}
+  .issue-nav a,.issue-nav span.disabled{font-size:13px}
+  .site-foot .wrap{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="issue-nav"><div class="wrap">
+  <a class="back" href="../index.html">← 返回目录</a>
+  <div class="pn"><a href="017.html" title="2026-12-22 友谊悖论">← 上一期 #017</a><span class="mid">|</span><a href="019.html" title="2026-12-24 反公地悲剧">下一期 #019 →</a></div>
+</div></nav>
+<main class="wrap detail">
+  <aside class="viewer">
+    <div class="viewer-bar"><span>长图 · 1080×6093</span>
+      <a class="desktop-only" href="../images/2026-12-23-回归均值-long.png" target="_blank" rel="noopener">点击图片查看原图 ↗</a>
+      <a class="mobile-only" href="../images/2026-12-23-回归均值-long.png" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="frame"><a href="../images/2026-12-23-回归均值-long.png" target="_blank" rel="noopener" title="点击查看原图"><img src="../images/2026-12-23-回归均值-long.png" alt="2026-12-23 回归均值 完整长图" width="1080" height="6093"></a></div>
+  </aside>
+  <article class="content">
+    <div class="kicker"><span class="dna-no">DNA #018</span><time datetime="2026-12-23">2026-12-23</time><span>领域：认知科学 / 统计</span></div>
+    <h1 class="title">回归均值</h1>
+
+    <section class="sec" id="body">
+      <div class="sec-label"><h2>正文</h2></div>
+      <div class="prose">
+<p class="lead">表现一旦特别极端，下一次往往会向平常水平靠拢。</p>
+<h3>它挑战了什么假设</h3>
+<p>飞行学员做出一个漂亮动作，教官表扬了他，下一次却做得差了。一次动作特别糟糕，教官大声训斥，下一次反而好了一些。看起来，表扬让人松懈，训斥才让人进步。</p>
+<p>常识默认，前后的变化主要来自中间那次表扬或训斥。</p>
+<p><strong>一次表现越偏离平常水平，下一次往往越靠近平常水平，哪怕中间什么也没做。</strong></p>
+<h3>为什么成立</h3>
+<p>弗朗西斯·高尔顿在《大不列颠及爱尔兰人类学研究所学报》（1886 年第 15 卷）发表《遗传身高中的向中庸回归》。他比较了 205 对父母和他们的 930 个成年子女：父母特别高或特别矮，子女平均也偏高或偏矮，却没有父母那么极端。这种向中间靠拢，今天一般叫“回归均值”（极端结果之后，下一次平均更接近平常水平）。</p>
+<p>一次表现由两部分合成：相对稳定的真实水平，加上当天的状态和运气。</p>
+<ul>
+  <li>特别好的一次，往往是真实水平之上又碰上了好运。好运不会每次都来，下一次更容易落回平常。</li>
+  <li>特别糟的一次，往往叠上了坏运气。坏运气很少一直跟着，下一次也更容易回升。</li>
+</ul>
+<p>丹尼尔·卡尼曼在《思考，快与慢》（2011）第 17 章回顾了开头那位教官的经历，指出这正是回归均值，表扬和训斥并没有造成这种变化。</p>
+<h3>解释力</h3>
+<ul>
+  <li><strong>交通事故整顿</strong>：1955 年，美国康涅狄格州的公路交通死亡人数达到五十年代的最高点。州长随后严厉整顿限速，次年死亡人数从 324 人降到 284 人。唐纳德·坎贝尔和 H. 劳伦斯·罗斯在《法律与社会评论》（1968 年第 3 卷第 1 期）指出，整顿恰恰在异常糟糕的一年之后推出，随后的回落有一部分可能只是回归均值。他们也说明，此后三年康涅狄格与对照州的差距继续扩大，那一段不能只用回归均值解释。</li>
+  <li><strong>跳台滑雪的解说</strong>：卡尼曼在同一章提到奥运会跳台滑雪。选手第一跳很好，解说员会说他第二跳会因为压力而跳差；第一跳很糟，解说员又会说他没有负担，第二跳会更好。两种说法解释的其实是同一件事：极端的一跳之后，下一跳往往更接近平常水平。</li>
+</ul>
+<h3>预测力</h3>
+<ul>
+  <li>如果一项措施是在成绩、事故或投诉创下异常纪录之后才推出的，可以先预期：下一段时间会向平常水平移动，即使这项措施毫无作用。</li>
+  <li>判断措施是否有效，不要只拿采取措施前那一次极端值和之后的一次相比。更可靠的做法，是看之后连续几期是否持续偏离平常水平，或者找一个同期没有采取措施、起点也不极端的对照组。</li>
+  <li>下次看到“表扬之后变差、批评之后变好”，先问：被表扬的那次，是不是本来就特别好？被批评的那次，是不是本来就特别糟？</li>
+</ul>
+<h3>结尾</h3>
+<p>极端之后的回落，常常只是回到平常，却很容易被记在中间那件事的账上。</p>
+<p class="signoff">—— winnielu</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dna">
+      <div class="sec-label"><h2>视觉 DNA</h2></div>
+      <dl class="dna">
+      <dt>参考来源</dt>
+      <dd>① 弗朗西斯·高尔顿的“高尔顿板”（quincunx，钉阵让落下的珠子堆成中间高、两端低的钟形分布）；② 维多利亚时期科学仪器的紫檀木与黄铜工艺，以及博物馆仪器静物摄影；③ 弹珠台/钉板游戏的错列钉阵。</dd>
+      <dt>我的转化</dt>
+      <dd>不把页面做成仪器目录或钟形曲线图，而是让左侧页边本身成为一块竖起来的高尔顿板：浅灰紫钉点按错列排布，中间一条黄铜虚线是“平常水平”轴。五个小节标题旁各有一颗黄铜珠，它们离轴的距离依次为 +40、−32、+24、−16、+9 px，左右交替、逐节向轴靠拢，第一颗是珊瑚红珠，代表开头那个极端的一次；到结尾一节，珠子几乎落在轴上。版式因此亲手演示了“极端之后向中间靠拢”。金句框右下角嵌一枚小型钟形珠堆，呼应主插图底部的分布。</dd>
+      <dt>风格流派</dt>
+      <dd>高尔顿板钉阵 × 紫檀黄铜科学仪器 × 博物馆静物摄影的冷青瓷灰长图；纸面铺极淡的错列钉点，靠左侧均值轴、黄铜珠和紫檀色块建立秩序，气质冷静、精密、带一点维多利亚仪器柜的质感。</dd>
+      <dt>配色</dt>
+      <dd>青瓷灰纸 <span class="hex"><i class="sw" style="background:#E6ECE7"></i><code>#E6ECE7</code></span>、紫檀茄紫 <span class="hex"><i class="sw" style="background:#3A2233"></i><code>#3A2233</code></span>（次级 <span class="hex"><i class="sw" style="background:#4E3045"></i><code>#4E3045</code></span>）、正文墨紫 <span class="hex"><i class="sw" style="background:#342B38"></i><code>#342B38</code></span>、黄铜 <span class="hex"><i class="sw" style="background:#B08D45"></i><code>#B08D45</code></span>（深铜 <span class="hex"><i class="sw" style="background:#8C6D2E"></i><code>#8C6D2E</code></span>）、珊瑚红 <span class="hex"><i class="sw" style="background:#E0603F"></i><code>#E0603F</code></span>、青瓷绿 <span class="hex"><i class="sw" style="background:#A9C3B4"></i><code>#A9C3B4</code></span>、分隔线 <span class="hex"><i class="sw" style="background:#C3CEC6"></i><code>#C3CEC6</code></span>、辅助灰紫 <span class="hex"><i class="sw" style="background:#6E6470"></i><code>#6E6470</code></span>。</dd>
+      <dt>标题字体</dt>
+      <dd>昭源圆体 Chiron GoRound TC Bold（圆润几何黑体，像仪器上的圆头刻字），大标题三行左对齐 78px，前两行紫檀茄紫，第三行“向平常水平靠拢。”珊瑚红；小标题同字体 46px；列表标签、报头、图注、结尾框、署名与页脚同字体。</dd>
+      <dt>正文字体</dt>
+      <dd>霞鹜臻楷 LXGW Bright GB Regular 34px、行高 1.92、字距 .02em（笔画清朗的现代宋体）；编号、日期与英文眉题用 IBM Plex Mono Medium。</dd>
+      <dt>版式</dt>
+      <dd>1080px 宽；左侧 150px 为钉阵页边区，正文左起 176px、右留白 84px 的单栏；顶部报头（左“每日洞见”，右日期）下接珊瑚红英文眉题与三行大标题；标题下为紫檀色厚框装裱的全宽主插图，图下左右两条图注（珊瑚红点 / 黄铜点）；小标题为“黄铜编号 + 圆体标题”，下方细灰线，左端压一段黄铜短粗线；关键句为紫檀实底框、左侧珊瑚红竖条、米白圆体字，右下嵌钟形珠堆；列表用虚线横线分隔，圆点为黄铜珠（解释力两条用珊瑚红珠）；结尾句做成紫檀细线框的浅底卡片；页脚紫檀底压黄铜顶线，左 winnielu，右“每日洞见 · 2026-12-23 · DNA #018”。</dd>
+      <dt>插图画法</dt>
+      <dd>AI 生成的博物馆静物摄影（紫檀木与黄铜的高尔顿板，黄铜珠穿过钉阵落下，底部槽中珠堆呈中间高、两端低的钟形，左侧最外槽有一颗珊瑚红珠，青瓷灰背景，无任何文字），置于大标题下方、正文之前，装裱在紫檀色框中。左侧钉阵、均值轴、回归珠与金句框内的钟形珠堆由 SVG/CSS 代码绘制。</dd>
+      </dl>
+    </section>
+
+    <section class="sec" id="sources">
+      <div class="sec-label"><h2>出处</h2></div>
+      <ol class="sources">
+      <li>Galton, Journal of the Anthropological Institute 15 (1886)</li>
+      <li>Kahneman《Thinking, Fast and Slow》第 17 章 (2011)</li>
+      <li>Campbell &amp; Ross, Law &amp; Society Review 3(1) (1968)</li>
+      </ol>
+    </section>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>winnielu</span><span>每日洞见 · 2026-12-23 · DNA #018</span></div></footer>
+</body>
+</html>

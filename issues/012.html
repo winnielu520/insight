@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>红皇后假说 · DNA #012 · 每日洞见存档</title>
+<style>
+:root{
+  --bg:#F6F5F2; --panel:#FFFFFF; --ink:#1F1E1B; --ink2:#3B3934; --muted:#77736B;
+  --line:#E4E1DA; --line2:#D3CFC6; --accent:#2B2A27;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;
+  font-feature-settings:"kern";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8a857b;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.12em;font-weight:600}
+.brand small{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--muted);margin-left:10px;font-weight:400}
+.head-meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* index */
+.intro{padding:56px 0 36px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:0 0 10px;letter-spacing:.04em}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;padding-bottom:72px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#eceae5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .thumb{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 30px -16px rgba(0,0,0,.4)}
+.thumb .badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#222;font-size:11px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;line-height:1.5;font-variant-numeric:tabular-nums}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:16px 0 6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .meta .dna-tag{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:11.5px;letter-spacing:.08em;line-height:1.7}
+.card .field{font-size:13px;color:var(--muted);margin-top:2px}
+.nw{white-space:nowrap}
+.card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.card h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px;letter-spacing:.02em}
+.card .hook{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:22px}
+
+/* detail */
+.issue-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.issue-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.issue-nav a,.issue-nav span.disabled{font-size:14px;color:var(--ink2);white-space:nowrap}
+.issue-nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.issue-nav span.disabled{color:#B5B1A8}
+.pn{display:flex;gap:22px;align-items:center}
+.pn .mid{color:var(--line2)}
+.back{font-family:var(--serif);letter-spacing:.08em}
+
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding-top:36px;padding-bottom:64px;align-items:start}
+.viewer{position:sticky;top:80px}
+.viewer-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.viewer-bar a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.viewer-bar a:hover{color:var(--ink)}
+.frame{height:calc(100vh - 124px);min-height:420px;overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#ECEAE5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 30px -20px rgba(0,0,0,.4);scrollbar-width:thin}
+.frame img{width:100%;height:auto;cursor:zoom-in}
+.viewer-bar .mobile-only{display:none}
+
+.content{min-width:0}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kicker .dna-no{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em}
+.title{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:12px 0 6px;letter-spacing:.03em}
+.subtitle{margin:0;color:var(--ink2);font-size:15px}
+.sec{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sec-label h2{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--muted);margin:0}
+.sec-label .note{font-size:12px;color:#9a958c}
+
+.prose{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose .lead{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin:0 0 1.2em;letter-spacing:.02em}
+.prose h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.9em 0 .7em;letter-spacing:.04em}
+.prose h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line2);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.25em 0;padding-left:.2em}
+.prose li::marker{color:#9a958c}
+.prose strong{font-weight:700}
+.prose .signoff{text-align:right;color:var(--ink2);margin-top:1.6em;font-family:var(--serif);letter-spacing:.04em}
+
+.dna{margin:0;display:grid;grid-template-columns:6.2em 1fr;column-gap:18px}
+.dna dt{font-size:14px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);letter-spacing:.06em}
+.dna dd{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink2)}
+.hex{white-space:nowrap}
+.sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .1em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.6)}
+.hex code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+
+.sources{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9;color:var(--ink2)}
+.sources li{margin:.3em 0;padding-left:.2em}
+.sources li::marker{color:#9a958c;font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{gap:32px}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .detail{grid-template-columns:1fr;gap:36px;padding-top:24px}
+  .viewer{position:static}
+  .frame{height:68vh;min-height:320px}
+  .viewer-bar .desktop-only{display:none}
+  .viewer-bar .mobile-only{display:inline}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .intro{padding:36px 0 26px}
+  .intro h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h2{font-size:18px}
+  .card .hook{font-size:13px}
+  .card .meta{font-size:12px;gap:3px 8px;margin-top:12px}
+
+  .title{font-size:30px}
+  .prose{font-size:16px}
+  .prose .lead{font-size:20px}
+  .dna{grid-template-columns:1fr;row-gap:0}
+  .dna dt{border-top:1px solid var(--line);padding:14px 0 2px;font-weight:600;color:var(--ink)}
+  .dna dd{border-top:0;padding:0 0 12px}
+  .issue-nav .wrap{height:50px}
+  .pn{gap:12px}
+  .issue-nav a,.issue-nav span.disabled{font-size:13px}
+  .site-foot .wrap{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="issue-nav"><div class="wrap">
+  <a class="back" href="../index.html">← 返回目录</a>
+  <div class="pn"><a href="011.html" title="2026-12-17 杰文斯悖论">← 上一期 #011</a><span class="mid">|</span><a href="013.html" title="2026-12-19 自动化的反讽">下一期 #013 →</a></div>
+</div></nav>
+<main class="wrap detail">
+  <aside class="viewer">
+    <div class="viewer-bar"><span>长图 · 1080×7918</span>
+      <a class="desktop-only" href="../images/2026-12-18-red-queen-long.png" target="_blank" rel="noopener">点击图片查看原图 ↗</a>
+      <a class="mobile-only" href="../images/2026-12-18-red-queen-long.png" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="frame"><a href="../images/2026-12-18-red-queen-long.png" target="_blank" rel="noopener" title="点击查看原图"><img src="../images/2026-12-18-red-queen-long.png" alt="2026-12-18 红皇后假说 完整长图" width="1080" height="7918"></a></div>
+  </aside>
+  <article class="content">
+    <div class="kicker"><span class="dna-no">DNA #012</span><time datetime="2026-12-18">2026-12-18</time><span>领域：进化生物学 / 生态学</span></div>
+    <h1 class="title">红皇后假说</h1>
+
+    <section class="sec" id="body">
+      <div class="sec-label"><h2>正文</h2></div>
+      <div class="prose">
+<p class="lead">不断进步，常常只够让你留在原地。</p>
+<h3>它挑战了什么假设</h3>
+<p>人们习惯这样想：物种越进化，就越适应环境，日子越过越好。企业和个人也一样，不断改进就能积累越来越大的优势。</p>
+<p>这背后有个前提：你变强时，周围的对手基本不变。</p>
+<p>1973 年，美国古生物学家利·范瓦伦（Leigh Van Valen）指出，这个前提常常不成立。</p>
+<h3>为什么成立</h3>
+<p>范瓦伦在《进化理论》（Evolutionary Theory）发表《一条新的进化定律》。他研究化石记录后发现：在一个类群内部，物种已存在多久，和它接下来灭绝的概率关系不大。</p>
+<p>他的解释是：一个物种变强，往往让别的物种处境变差，对方也会进化。捕食者跑得更快，猎物也会跑得更快。</p>
+<p><strong>每一方的进步，都在给别的物种出难题；大家一起跑，差距未必拉开。</strong></p>
+<p>他借用《爱丽丝镜中奇遇记》里红皇后的话命名：在这里，你必须尽力奔跑，才能留在原地。</p>
+<h3>解释力</h3>
+<p><strong>池塘沉积物里的追赶。</strong> 水蚤和它的寄生虫，休眠阶段会层层保存在湖底。埃伦·德克斯特克（Ellen Decaestecker）等人取出不同年代的水蚤和寄生虫交叉感染，成果发表于《自然》（Nature，2007）。寄生虫最擅长感染的，往往是同时代的宿主；双方一直在变，寄生虫的平均感染力却没有随时间明显变化。</p>
+<p><strong>为什么要有性生殖。</strong> 有性生殖代价不小：后代只有一半基因来自母亲，还要寻找配偶。汉密尔顿（W. D. Hamilton）等人 1990 年在《美国国家科学院院刊》提出，好处可能在于对付不断进化的寄生虫：每代重新组合基因，后代彼此不同，寄生虫难以跟上。莫兰（Levi Morran）等人 2011 年在《科学》（Science）上用线虫实验：与寄生细菌共同进化时，线虫异体交配的比例明显上升；只靠自体受精的种群很快走向灭绝。</p>
+<p><strong>银行之间的竞争。</strong> 巴尼特（William P. Barnett）和汉森（Morten T. Hansen）1996 年在《战略管理杂志》研究伊利诺伊州的银行：一家银行学会改进，会促使对手也改进；对手变强，又逼它继续学。谁也很难凭一次改进长期领先。</p>
+<h3>预测力</h3>
+<p>判断一项进步能不能拉开差距，先问：对手会不会跟着变？</p>
+<ul>
+  <li>对手、病原或竞争者会回应你的改进，进步多半只能维持相对位置，关键在能否持续改进。</li>
+  <li>环境主要由气候、地质这类不会“回应”你的因素决定时，适应能力的提升更容易变成实打实的优势。</li>
+  <li>比较两家公司，要看对手同期进步了多少，别只看各自进步了多少。</li>
+</ul>
+<p>这个规律也有边界。古生物学家本顿（Michael J. Benton）2009 年在《科学》提出：红皇后式的互动主要在局部、较短时间里起作用；放到更大区域和更长时间，气候、构造运动这类“宫廷小丑”（Court Jester，指环境的突然变化）的作用更突出。</p>
+<h3>结尾</h3>
+<p><strong>衡量进步，要看对手跑了多远，别只看自己跑了多快。</strong></p>
+<p class="signoff">—— winnielu</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dna">
+      <div class="sec-label"><h2>视觉 DNA</h2></div>
+      <dl class="dna">
+      <dt>参考来源</dt>
+      <dd>① 19 世纪光学玩具“幻盘”（Phenakistoscope，1832 年 Joseph Plateau 发明）：圆盘边缘画一圈连续动作的小人，盘边开一圈狭缝，转动时从镜中看到小人循环跑动；② 早期电影的赛璐璐胶片条与片孔（perforations），以及动画摄影台的定位孔（registration pins）；③ 天文钟盘与精密仪器表盘的同心刻度圈。</dd>
+      <dt>我的转化</dt>
+      <dd>取幻盘的“圆盘+一圈奔跑小人+边缘刻缝”和胶片条的“逐格动作+片孔”，但不用玩具或电影的怀旧画面，而是把它们变成“互相追赶、相对位置不变”的视觉系统：主图是一只俯视的幻盘，外圈墨色跑者、内圈红色跑者在同心跑道上同向奔跑，身后拖着淡淡的残影，圆心一对首尾相接的环形箭头（红、墨各一）表示循环不止；中段胶片条上下两排，墨色与红色跑者逐格并排，金色定位点用虚线把上下两格竖直对齐，四格之间间距始终相同——双方都在跑，差距却没变。整页以“圆心”为骨架：顶部一条俯视大表盘的弧形刻度带，小标题上方一枚小表盘徽章，关键句横带上沿嵌一枚带旋转箭头的表盘，标题下分隔线中央是表盘轴心。全页居中对称，没有左侧竖条。</dd>
+      <dt>风格流派</dt>
+      <dd>光学玩具幻盘 × 早期胶片条 × 精密仪器表盘的浅暖纸长图；纸面带细颗粒，靠同心圆、刻度和片孔建立秩序，气质偏科学仪器与早期动画的精密感。</dd>
+      <dt>配色</dt>
+      <dd>暖纸 <span class="hex"><i class="sw" style="background:#EFE6D3"></i><code>#EFE6D3</code></span>、纸面高光 <span class="hex"><i class="sw" style="background:#F4EDDD"></i><code>#F4EDDD</code></span>、纸面暗部 <span class="hex"><i class="sw" style="background:#E9DECA"></i><code>#E9DECA</code></span>、墨蓝 <span class="hex"><i class="sw" style="background:#1C1F2B"></i><code>#1C1F2B</code></span>、正文 <span class="hex"><i class="sw" style="background:#2A2A33"></i><code>#2A2A33</code></span>、红皇后红 <span class="hex"><i class="sw" style="background:#B8323A"></i><code>#B8323A</code></span>、黄铜金 <span class="hex"><i class="sw" style="background:#B8893A"></i><code>#B8893A</code></span>、石板灰 <span class="hex"><i class="sw" style="background:#6E7B86"></i><code>#6E7B86</code></span>、金句与页脚字 <span class="hex"><i class="sw" style="background:#F6F0E2"></i><code>#F6F0E2</code></span> / <span class="hex"><i class="sw" style="background:#D9CCB2"></i><code>#D9CCB2</code></span>。</dd>
+      <dt>标题字体</dt>
+      <dd>朱古力古典黑体 Chocolate Classical Sans（字形端正、略带雕版黑体的厚重感），大标题两行居中：第一行“不断进步，”墨蓝 86px，第二行“常常只够让你留在原地。”红色 80px；小标题同字体 60px，字距 .14em；关键句同字体 44px；署名与页脚左侧署名同字体。</dd>
+      <dt>正文字体</dt>
+      <dd>仙人掌古典宋体 Cactus Classical Serif Regular 35px、行高 1.92、字距 .025em（带旧式铅字韵味的宋体，呼应早期科学读物）；段内加粗同字体，字下压一道半透明红皇后红底色；例子小标题加粗并带同样红色底色。</dd>
+      <dt>版式</dt>
+      <dd>1080px 宽，居中对称骨架；顶部弧形表盘刻度带（两端红色小方块、金色刻线），下方居中“每日洞见”；两行大标题；标题下金色细线夹中央小轴心；全宽圆形幻盘主图；正文单栏左右留白 104px，两端对齐；小标题 = 居中小表盘徽章 + 居中标题；关键句为墨蓝通栏横带，上沿中央嵌旋转箭头表盘；列表符号为小表盘圆；中段全宽双排胶片条；结尾关键句后居中红色署名“—— winnielu”；页脚墨蓝通栏，上缘 6px 金色线，左 winnielu，右“每日洞见 · 2026-12-18 · DNA #012”。</dd>
+      <dt>插图画法</dt>
+      <dd>SVG 代码绘制的扁平剪影 + 精密刻线（非 AI 生成），无任何文字。主图：俯视幻盘，外圈刻度环、多道同心跑道与淡色残影弧线，外圈两名墨色跑者、内圈两名红色跑者持金色接力棒同向奔跑，圆心金色轴心与红、墨一对环形追逐箭头。中段：上下两排胶片条，边缘片孔，每排四格奔跑剪影（上墨下红），金色定位点与竖直虚线标出上下对齐，跑者身后横向速度线。表盘徽章、列表符号、顶部刻度带均由 SVG 绘制。</dd>
+      </dl>
+    </section>
+
+    <section class="sec" id="sources">
+      <div class="sec-label"><h2>出处</h2></div>
+      <ol class="sources">
+      <li>Van Valen, “A New Evolutionary Law”, Evolutionary Theory 1: 1–30 (1973)</li>
+      <li>Decaestecker et al., Nature 450 (2007)</li>
+      <li>Hamilton, Axelrod &amp; Tanese, PNAS 87(9) (1990)</li>
+      <li>Morran et al., Science 333 (2011)</li>
+      <li>Barnett &amp; Hansen, Strategic Management Journal 17 (1996)</li>
+      <li>Benton, Science 323 (2009)</li>
+      </ol>
+    </section>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>winnielu</span><span>每日洞见 · 2026-12-18 · DNA #012</span></div></footer>
+</body>
+</html>

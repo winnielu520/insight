@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脱耦（One ABC 门面） · DNA #014 · 每日洞见存档</title>
+<style>
+:root{
+  --bg:#F6F5F2; --panel:#FFFFFF; --ink:#1F1E1B; --ink2:#3B3934; --muted:#77736B;
+  --line:#E4E1DA; --line2:#D3CFC6; --accent:#2B2A27;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;
+  font-feature-settings:"kern";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8a857b;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.12em;font-weight:600}
+.brand small{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--muted);margin-left:10px;font-weight:400}
+.head-meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* index */
+.intro{padding:56px 0 36px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:0 0 10px;letter-spacing:.04em}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;padding-bottom:72px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#eceae5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .thumb{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 30px -16px rgba(0,0,0,.4)}
+.thumb .badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#222;font-size:11px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;line-height:1.5;font-variant-numeric:tabular-nums}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:16px 0 6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .meta .dna-tag{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:11.5px;letter-spacing:.08em;line-height:1.7}
+.card .field{font-size:13px;color:var(--muted);margin-top:2px}
+.nw{white-space:nowrap}
+.card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.card h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px;letter-spacing:.02em}
+.card .hook{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:22px}
+
+/* detail */
+.issue-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.issue-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.issue-nav a,.issue-nav span.disabled{font-size:14px;color:var(--ink2);white-space:nowrap}
+.issue-nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.issue-nav span.disabled{color:#B5B1A8}
+.pn{display:flex;gap:22px;align-items:center}
+.pn .mid{color:var(--line2)}
+.back{font-family:var(--serif);letter-spacing:.08em}
+
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding-top:36px;padding-bottom:64px;align-items:start}
+.viewer{position:sticky;top:80px}
+.viewer-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.viewer-bar a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.viewer-bar a:hover{color:var(--ink)}
+.frame{height:calc(100vh - 124px);min-height:420px;overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#ECEAE5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 30px -20px rgba(0,0,0,.4);scrollbar-width:thin}
+.frame img{width:100%;height:auto;cursor:zoom-in}
+.viewer-bar .mobile-only{display:none}
+
+.content{min-width:0}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kicker .dna-no{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em}
+.title{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:12px 0 6px;letter-spacing:.03em}
+.subtitle{margin:0;color:var(--ink2);font-size:15px}
+.sec{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sec-label h2{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--muted);margin:0}
+.sec-label .note{font-size:12px;color:#9a958c}
+
+.prose{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose .lead{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin:0 0 1.2em;letter-spacing:.02em}
+.prose h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.9em 0 .7em;letter-spacing:.04em}
+.prose h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line2);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.25em 0;padding-left:.2em}
+.prose li::marker{color:#9a958c}
+.prose strong{font-weight:700}
+.prose .signoff{text-align:right;color:var(--ink2);margin-top:1.6em;font-family:var(--serif);letter-spacing:.04em}
+
+.dna{margin:0;display:grid;grid-template-columns:6.2em 1fr;column-gap:18px}
+.dna dt{font-size:14px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);letter-spacing:.06em}
+.dna dd{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink2)}
+.hex{white-space:nowrap}
+.sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .1em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.6)}
+.hex code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+
+.sources{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9;color:var(--ink2)}
+.sources li{margin:.3em 0;padding-left:.2em}
+.sources li::marker{color:#9a958c;font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{gap:32px}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .detail{grid-template-columns:1fr;gap:36px;padding-top:24px}
+  .viewer{position:static}
+  .frame{height:68vh;min-height:320px}
+  .viewer-bar .desktop-only{display:none}
+  .viewer-bar .mobile-only{display:inline}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .intro{padding:36px 0 26px}
+  .intro h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h2{font-size:18px}
+  .card .hook{font-size:13px}
+  .card .meta{font-size:12px;gap:3px 8px;margin-top:12px}
+
+  .title{font-size:30px}
+  .prose{font-size:16px}
+  .prose .lead{font-size:20px}
+  .dna{grid-template-columns:1fr;row-gap:0}
+  .dna dt{border-top:1px solid var(--line);padding:14px 0 2px;font-weight:600;color:var(--ink)}
+  .dna dd{border-top:0;padding:0 0 12px}
+  .issue-nav .wrap{height:50px}
+  .pn{gap:12px}
+  .issue-nav a,.issue-nav span.disabled{font-size:13px}
+  .site-foot .wrap{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="issue-nav"><div class="wrap">
+  <a class="back" href="../index.html">← 返回目录</a>
+  <div class="pn"><a href="013.html" title="2026-12-19 自动化的反讽">← 上一期 #013</a><span class="mid">|</span><a href="015.html" title="2026-12-20 赢家诅咒">下一期 #015 →</a></div>
+</div></nav>
+<main class="wrap detail">
+  <aside class="viewer">
+    <div class="viewer-bar"><span>长图 · 1080×6163</span>
+      <a class="desktop-only" href="../images/2026-12-19-decoupling-one-abc-long.png" target="_blank" rel="noopener">点击图片查看原图 ↗</a>
+      <a class="mobile-only" href="../images/2026-12-19-decoupling-one-abc-long.png" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="frame"><a href="../images/2026-12-19-decoupling-one-abc-long.png" target="_blank" rel="noopener" title="点击查看原图"><img src="../images/2026-12-19-decoupling-one-abc-long.png" alt="2026-12-19 脱耦（One ABC 门面） 完整长图" width="1080" height="6163"></a></div>
+  </aside>
+  <article class="content">
+    <div class="kicker"><span class="dna-no">DNA #014</span><time datetime="2026-12-19">2026-12-19</time><span>领域：组织行为 / 组织社会学</span></div>
+    <h1 class="title">脱耦（One ABC 门面）</h1>
+
+    <section class="sec" id="body">
+      <div class="sec-label"><h2>正文</h2></div>
+      <div class="prose">
+<p class="lead">统一的 One ABC 门面，有时恰恰让底下各部门更容易各管各的。</p>
+<h3>它挑战了什么假设</h3>
+<p>很多老板相信：只要反复强调“我们是一家公司”，各部门就会拧成一股绳；部门各有小九九，说明统一形象还没推到位。</p>
+<p>组织社会学的答案常常相反。</p>
+<p>社会学家迈耶和罗恩在 1977 年《美国社会学杂志》提出，组织会把外界认可的形式结构当作“神话与仪式”采纳，用来换取合法性。</p>
+<p>为了保住这份体面，结构和日常活动之间会被<strong>脱耦</strong>（decoupling，指正式说法和实际做法各走各的）。协调、检查和评估被减少，取而代之的是“信任与善意”：大家默认事情就是看上去的那样。</p>
+<p><strong>门面越完整，底下越不需要被打开来看。</strong></p>
+<h3>为什么成立</h3>
+<p>统一形象主要回应外界：客户和合作方希望看到一家口径一致的公司。部门的日常却回应另一套东西：本部门的指标、预算和考核。</p>
+<p>两套要求冲突时，最省力的办法，是把统一放在看得见的标识、话术和材料里，把各自的盘算留在看不见的流程里。</p>
+<p>所以部门的“小九九”不一定是执行不力。它可能正是门面得以维持的条件：只要对外像一个 ABC，内部就不必真的对齐。</p>
+<h3>解释力</h3>
+<ul>
+  <li><strong>福特的 One Ford 与一片绿灯</strong>：2006 年穆拉利出任福特 CEO，推出“One Ford”，即 One Team、One Plan、One Goal，并设每周高管评审会，用绿、黄、红标注进度。据多篇报道，早期会上几乎全是绿色，而公司当年巨亏。直到负责美洲业务的菲尔兹把福特 Edge 上市延期标成红色，穆拉利带头鼓掌，之后的汇报才陆续出现各种颜色。口号早已统一，各部门仍习惯把问题藏起来。</li>
+  <li><strong>回购计划与环保认证</strong>：韦斯特法尔和扎亚克 2001 年追踪美国大公司六年，发现有些公司正式宣布股票回购计划，实际却很少执行，计划更多是象征。布瓦拉尔 2007 年研究九家通过 ISO 14001 认证的加拿大机构，发现多数案例里，员工的日常做法仍与标准有所脱耦。</li>
+</ul>
+<h3>预测力</h3>
+<p>下次听到老板高调推“One XX”，先看两件硬东西：</p>
+<ul>
+  <li><strong>坏消息能不能上台面</strong>：跨部门评审里有没有人敢报红灯，报了以后是被追责，还是有人来帮忙。</li>
+  <li><strong>考核和资源有没有跟着改</strong>：部门奖金、预算和流程，是否奖励配合别的部门，还是只奖励本部门的数字。</li>
+</ul>
+<p>如果对外材料越来越统一，会上却依然一片绿色，部门考核也原封不动，可以预期：这次统一多半停在门面上，跨部门的扯皮会照旧，甚至更难被发现。</p>
+<h3>结尾</h3>
+<p>想要真正的 One ABC，靠的是让底下的分歧被看见、被一起解决。门面可以统一，前提是有人敢把门打开。</p>
+<p class="signoff">—— winnielu</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dna">
+      <div class="sec-label"><h2>视觉 DNA</h2></div>
+      <dl class="dna">
+      <dt>参考来源</dt>
+      <dd>① 古典主义建筑的正立面图（对称的柱式、山花与整齐窗列，代表对外展示的完整门面）；② 建筑施工图的平面剖切：剖切线（点划线加两端视向箭头）把建筑水平切开，露出内部隔墙与房间布置；③ 建筑图纸的图框、四角对位十字线与标题栏（title block）。</dd>
+      <dt>我的转化</dt>
+      <dd>不复刻某张古典图纸，而是让整张长图本身成为一张“建筑图纸”：上半是左右完全对称的正立面，代表 One ABC 的统一门面；中间一道红色剖切线把立面“切开”；下半是平面图，同一圈外墙之内被错位的隔墙分成四间，每间的桌椅朝向、摆法各不相同，代表各部门各管各的。每个小标题上方重复一道两端带箭头的红色剖切线，表示每一节都在“切开表面往里看”；小标题旁的圆形剖面符号下半涂墨绿；列表做成图纸右侧的“明细表”行。</dd>
+      <dt>风格流派</dt>
+      <dd>古典建筑立面图 × 平面剖切图 × 施工图图框标题栏的暖色建筑制图长图；图纸米色纸面带细点，靠双线图框、对位十字、剖切线和剖面线建立秩序。</dd>
+      <dt>配色</dt>
+      <dd>图纸米 <span class="hex"><i class="sw" style="background:#F4F0E6"></i><code>#F4F0E6</code></span>、页面边 <span class="hex"><i class="sw" style="background:#F1EBDD"></i><code>#F1EBDD</code></span>、图框墨 <span class="hex"><i class="sw" style="background:#2B2A27"></i><code>#2B2A27</code></span>、正文 <span class="hex"><i class="sw" style="background:#33312C"></i><code>#33312C</code></span>、剖切红 <span class="hex"><i class="sw" style="background:#9E3B2E"></i><code>#9E3B2E</code></span>、墨绿 <span class="hex"><i class="sw" style="background:#2F4A45"></i><code>#2F4A45</code></span>、黄铜 <span class="hex"><i class="sw" style="background:#C9A24E"></i><code>#C9A24E</code></span>、石材米 <span class="hex"><i class="sw" style="background:#E9E2D2"></i><code>#E9E2D2</code></span>、辅助灰褐 <span class="hex"><i class="sw" style="background:#6B665C"></i><code>#6B665C</code></span>、页脚墨底 <span class="hex"><i class="sw" style="background:#2B2A27"></i><code>#2B2A27</code></span>。</dd>
+      <dt>标题字体</dt>
+      <dd>昭源黑体 Chiron Hei HK Bold（端正的现代黑体，接近建筑图纸标注字），大标题三行左对齐：第一行“统一的 One ABC 门面，”墨色 70px，第二、三行剖切红 70px / 76px；小标题同字体 52px；标题栏、列表编号、图注与署名同字体。</dd>
+      <dt>正文字体</dt>
+      <dd>霞鹜文楷等宽 TC LXGW WenKai Mono TC Regular 35px、行高 1.92（等宽楷体，像制图员的手写标注）；加粗用同字体加细描边，并压一道半高黄铜底色。</dd>
+      <dt>版式</dt>
+      <dd>1080px 宽，外留 26px 纸边，双线图框四角带对位十字；顶部四格标题栏（栏目 / 日期 / 图号 / 领域）；大标题下接细线与菱形分隔，再接带图框的主插图与左右图注；各节标题上方一道红色剖切线，标题前一枚剖面符号；关键句为墨绿通栏块，左侧剖切红竖边，右下切角，左侧一枚黄铜剖面圆标；案例与预测要点做成带编号格（C-01、P-01）的明细表行；署名右对齐配红色圆章；页脚墨底上压剖切红线，左 winnielu，右日期与编号。</dd>
+      <dt>插图画法</dt>
+      <dd>SVG 代码绘制的建筑制图线稿（墨线勾勒、石材分缝、墙体剖面斜线、平面地砖网格，无任何文字）。主图置于大标题下：上部为对称古典正立面（山花、壁柱、拱窗、中央大门），中部一道红色剖切线两端带向下视向箭头，下部为同一建筑的平面图，外墙完整统一，内部隔墙错位，四个房间分别是圆桌会议室、成排长桌、斜放工位和档案保险柜，门扇开启弧线朝向各异。</dd>
+      </dl>
+    </section>
+
+    <section class="sec" id="sources">
+      <div class="sec-label"><h2>出处</h2></div>
+      <ol class="sources">
+      <li>Meyer &amp; Rowan, American Journal of Sociology 83(2) (1977)</li>
+      <li>Westphal &amp; Zajac, Administrative Science Quarterly 46(2) (2001)</li>
+      <li>Boiral, Organization Science 18(1) (2007)</li>
+      </ol>
+    </section>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>winnielu</span><span>每日洞见 · 2026-12-19 · DNA #014</span></div></footer>
+</body>
+</html>

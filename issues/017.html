@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>友谊悖论 · DNA #017 · 每日洞见存档</title>
+<style>
+:root{
+  --bg:#F6F5F2; --panel:#FFFFFF; --ink:#1F1E1B; --ink2:#3B3934; --muted:#77736B;
+  --line:#E4E1DA; --line2:#D3CFC6; --accent:#2B2A27;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;
+  font-feature-settings:"kern";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8a857b;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.12em;font-weight:600}
+.brand small{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--muted);margin-left:10px;font-weight:400}
+.head-meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* index */
+.intro{padding:56px 0 36px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:0 0 10px;letter-spacing:.04em}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;padding-bottom:72px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#eceae5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .thumb{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 30px -16px rgba(0,0,0,.4)}
+.thumb .badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#222;font-size:11px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;line-height:1.5;font-variant-numeric:tabular-nums}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:16px 0 6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .meta .dna-tag{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:11.5px;letter-spacing:.08em;line-height:1.7}
+.card .field{font-size:13px;color:var(--muted);margin-top:2px}
+.nw{white-space:nowrap}
+.card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.card h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px;letter-spacing:.02em}
+.card .hook{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:22px}
+
+/* detail */
+.issue-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.issue-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.issue-nav a,.issue-nav span.disabled{font-size:14px;color:var(--ink2);white-space:nowrap}
+.issue-nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.issue-nav span.disabled{color:#B5B1A8}
+.pn{display:flex;gap:22px;align-items:center}
+.pn .mid{color:var(--line2)}
+.back{font-family:var(--serif);letter-spacing:.08em}
+
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding-top:36px;padding-bottom:64px;align-items:start}
+.viewer{position:sticky;top:80px}
+.viewer-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.viewer-bar a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.viewer-bar a:hover{color:var(--ink)}
+.frame{height:calc(100vh - 124px);min-height:420px;overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#ECEAE5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 30px -20px rgba(0,0,0,.4);scrollbar-width:thin}
+.frame img{width:100%;height:auto;cursor:zoom-in}
+.viewer-bar .mobile-only{display:none}
+
+.content{min-width:0}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kicker .dna-no{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em}
+.title{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:12px 0 6px;letter-spacing:.03em}
+.subtitle{margin:0;color:var(--ink2);font-size:15px}
+.sec{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sec-label h2{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--muted);margin:0}
+.sec-label .note{font-size:12px;color:#9a958c}
+
+.prose{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose .lead{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin:0 0 1.2em;letter-spacing:.02em}
+.prose h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.9em 0 .7em;letter-spacing:.04em}
+.prose h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line2);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.25em 0;padding-left:.2em}
+.prose li::marker{color:#9a958c}
+.prose strong{font-weight:700}
+.prose .signoff{text-align:right;color:var(--ink2);margin-top:1.6em;font-family:var(--serif);letter-spacing:.04em}
+
+.dna{margin:0;display:grid;grid-template-columns:6.2em 1fr;column-gap:18px}
+.dna dt{font-size:14px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);letter-spacing:.06em}
+.dna dd{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink2)}
+.hex{white-space:nowrap}
+.sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .1em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.6)}
+.hex code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+
+.sources{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9;color:var(--ink2)}
+.sources li{margin:.3em 0;padding-left:.2em}
+.sources li::marker{color:#9a958c;font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{gap:32px}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .detail{grid-template-columns:1fr;gap:36px;padding-top:24px}
+  .viewer{position:static}
+  .frame{height:68vh;min-height:320px}
+  .viewer-bar .desktop-only{display:none}
+  .viewer-bar .mobile-only{display:inline}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .intro{padding:36px 0 26px}
+  .intro h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h2{font-size:18px}
+  .card .hook{font-size:13px}
+  .card .meta{font-size:12px;gap:3px 8px;margin-top:12px}
+
+  .title{font-size:30px}
+  .prose{font-size:16px}
+  .prose .lead{font-size:20px}
+  .dna{grid-template-columns:1fr;row-gap:0}
+  .dna dt{border-top:1px solid var(--line);padding:14px 0 2px;font-weight:600;color:var(--ink)}
+  .dna dd{border-top:0;padding:0 0 12px}
+  .issue-nav .wrap{height:50px}
+  .pn{gap:12px}
+  .issue-nav a,.issue-nav span.disabled{font-size:13px}
+  .site-foot .wrap{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="issue-nav"><div class="wrap">
+  <a class="back" href="../index.html">← 返回目录</a>
+  <div class="pn"><a href="016.html" title="2026-12-21 清晰化的代价">← 上一期 #016</a><span class="mid">|</span><a href="018.html" title="2026-12-23 回归均值">下一期 #018 →</a></div>
+</div></nav>
+<main class="wrap detail">
+  <aside class="viewer">
+    <div class="viewer-bar"><span>长图 · 1080×5706</span>
+      <a class="desktop-only" href="../images/2026-12-22-friendship-paradox-long.png" target="_blank" rel="noopener">点击图片查看原图 ↗</a>
+      <a class="mobile-only" href="../images/2026-12-22-friendship-paradox-long.png" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="frame"><a href="../images/2026-12-22-friendship-paradox-long.png" target="_blank" rel="noopener" title="点击查看原图"><img src="../images/2026-12-22-friendship-paradox-long.png" alt="2026-12-22 友谊悖论 完整长图" width="1080" height="5706"></a></div>
+  </aside>
+  <article class="content">
+    <div class="kicker"><span class="dna-no">DNA #017</span><time datetime="2026-12-22">2026-12-22</time><span>领域：社会学 / 社会网络</span></div>
+    <h1 class="title">友谊悖论</h1>
+
+    <section class="sec" id="body">
+      <div class="sec-label"><h2>正文</h2></div>
+      <div class="prose">
+<p class="lead">平均来看，你的朋友比你拥有更多朋友；这多半是抽样造成的错觉。</p>
+<h3>它挑战了什么假设</h3>
+<p>刷朋友圈时，很多人觉得别人的朋友比自己多，生活也比自己热闹。常识把这种落差归到性格或人缘上，觉得是自己不够合群。</p>
+<p>社会学家斯科特·费尔德指出，这种落差往往来自数数的方式。<strong>顺着朋友关系去数人，数出来的平均本来就会偏高。</strong></p>
+<h3>为什么成立</h3>
+<p>费尔德在《美国社会学杂志》（*American Journal of Sociology*，1991 年第 96 卷第 6 期）发表了《为什么你的朋友比你朋友更多》，并用詹姆斯·科尔曼 1961 年《青少年社会》里的中学生友谊数据验证了它。</p>
+<p>道理在于：朋友越多的人，出现在别人“好友名单”上的次数就越多。</p>
+<ul>
+  <li>按人头数，每个人只算一次。</li>
+  <li>顺着朋友关系去数，一个人有几个朋友，就会被数几次。</li>
+</ul>
+<p>于是人缘好的人在“朋友的朋友”里被反复计入，平均值被抬高。费尔德证明，朋友的平均朋友数不会少于个人的平均朋友数，并把这种现象归入一类“班级规模悖论”（按使用者去平均，结果偏向更大的那一头）。</p>
+<h3>解释力</h3>
+<ul>
+  <li><strong>大学课堂</strong>：戴维·赫门威在《数学杂志》（*Mathematics Magazine*，1982）发表《为什么你的课比“平均”更大》。学校按课程算平均，每门课算一次；学生按自己上的课来感受，大课里坐着更多学生。所以多数学生觉得，自己的课比学校公布的平均更大。</li>
+  <li><strong>海滩和公园</strong>：费尔德提到，人多的日子里在场的人也多，人们更容易在拥挤时去到海滩和公园。事后回想，这些地方显得“总是很挤”，尽管按天数平均并没有那么挤。</li>
+  <li><strong>流感预警</strong>：尼古拉斯·克里斯塔基斯和詹姆斯·福勒在《PLoS ONE》（2010）研究了 2009 年末哈佛学院的一次流感，跟踪 744 名学生。随机学生提名的朋友那一组，疫情进程比随机抽取的一组平均提前了 14.7 天。朋友多的人更靠近人际网络的中心，也就更早接触到病毒。</li>
+</ul>
+<h3>预测力</h3>
+<ul>
+  <li>一所学校若公布两个平均数，一个按课程算，一个按学生所在的课堂算，可以预期后者更大。各门课的人数差距越大，两个数差得越多。</li>
+  <li>想尽早察觉会在人群中传播的事，比如流感、谣言或新产品的口碑，与其盯着随机抽中的人，不如去问这些人各自提名的一个朋友。被提名的人平均更靠近网络中心，变化往往先出现在他们身上。</li>
+  <li>下次觉得“别人都比我朋友多”时，先提醒自己：你看到的样本偏向了活跃的人，落差里有一部分只是算法造成的。</li>
+</ul>
+<h3>结尾</h3>
+<p>你拿来比较的那群人，本来就更容易是被反复数到的人。</p>
+<p class="signoff">—— winnielu</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dna">
+      <div class="sec-label"><h2>视觉 DNA</h2></div>
+      <dl class="dna">
+      <dt>参考来源</dt>
+      <dd>① 渔网修补工艺（net mending）：木制网梭、麻线菱形网目、结节的疏密；② 柿染（柿渋染め）渔网：渔网用柿子单宁染成红褐色以防腐，传统上渔网、船帆都用这种暖赭红色；③ 手工棉纸与旧木码头的质感，以及标本装裱时的纸框卡纸（mat）。</dd>
+      <dt>我的转化</dt>
+      <dd>没有把渔网当成装饰底纹，而是让“网结”成为贯穿全文的计数符号。照片里多数网结只连两三根线，少数枢纽网结连着许多根线、并被柿染橙红线圈住，对应“顺着关系数人时，连接多的人被反复数到”。正文每个小标题前放一枚 SVG 枢纽网结徽标（八根辐条 + 柿染圆环），小节之间用一道菱形网目横带分隔，横带上只有一个柿染圆环枢纽，其余是普通小结。列表符号用菱形网目：解释力的案例是实心柿染菱形，机制与预测是靛蓝描边空心菱形。整体做成一张装裱在棉纸卡纸上的手工艺标本页，外圈双线细框。</dd>
+      <dt>风格流派</dt>
+      <dd>渔网修补 × 柿染手工艺 × 棉纸标本装裱的暖米色工艺摄影长图；纸面带细棉纸颗粒，靠菱形网目、枢纽结和装裱框建立秩序，气质朴素、触感强。</dd>
+      <dt>配色</dt>
+      <dd>棉纸米 <span class="hex"><i class="sw" style="background:#F1EBDD"></i><code>#F1EBDD</code></span>、卡纸深米 <span class="hex"><i class="sw" style="background:#E6DDC9"></i><code>#E6DDC9</code></span>、墨色 <span class="hex"><i class="sw" style="background:#2A2723"></i><code>#2A2723</code></span>、正文 <span class="hex"><i class="sw" style="background:#34302A"></i><code>#34302A</code></span>、靛蓝 <span class="hex"><i class="sw" style="background:#2F4A5C"></i><code>#2F4A5C</code></span>、柿染橙红 <span class="hex"><i class="sw" style="background:#D9582B"></i><code>#D9582B</code></span>（深柿 <span class="hex"><i class="sw" style="background:#B8431C"></i><code>#B8431C</code></span>）、麻线褐 <span class="hex"><i class="sw" style="background:#C9B695"></i><code>#C9B695</code></span> / <span class="hex"><i class="sw" style="background:#B9A98C"></i><code>#B9A98C</code></span>、辅助褐灰 <span class="hex"><i class="sw" style="background:#7D725F"></i><code>#7D725F</code></span>、深靛蓝页脚与结尾块 <span class="hex"><i class="sw" style="background:#1E3340"></i><code>#1E3340</code></span>。</dd>
+      <dt>标题字体</dt>
+      <dd>志莽行书 Zhi Mang Xing（毛笔行书，带手作笔意），大标题三行：前两行墨色 96px，第二行右移 64px；第三行柿染橙红 84px 右对齐，形成错落的手书节奏。署名行的“—— winnielu”用霞鹜漫黑。</dd>
+      <dt>正文字体</dt>
+      <dd>思源宋体 Noto Serif SC 420 字重 33px、行高 1.92、字距 .02em；行内加粗用 760 字重并压一道半透明柿染底色；小标题、列表标签、报头与页脚右侧用粉圆体 Huninn（圆润手作感）；编号、日期与英文眉题用霞鹜漫黑 LXGW Marker Gothic。</dd>
+      <dt>版式</dt>
+      <dd>1080px 宽，外圈距边 26px 的双线装裱框，单栏正文，左右内边距约 76px；顶部报头（左“每日洞见”配柿染菱形，右日期）下接英文眉题与三行手书大标题；标题下为卡纸装裱的全宽照片，照片下左右两条图注（靛蓝菱形 / 柿染菱形）；小标题为“编号 + 枢纽结徽标 + 粉圆体标题”；列表用虚线横线分隔、菱形网目符号；结尾句做成深靛蓝横块，顶边一道柿染橙线；页脚深靛蓝底压柿染顶线，左 winnielu，右“每日洞见 · 2026-12-22 · DNA #017”。</dd>
+      <dt>插图画法</dt>
+      <dd>AI 生成的俯拍手工艺静物摄影（旧木码头上摊开的米色麻线渔网、木网梭缠柿染橙线、三只木浮球其中一只柿染橙色，若干枢纽网结被柿染线圈住，无任何文字），置于大标题下方、正文之前，装裱在卡纸框中。枢纽结徽标、菱形网目分隔带与列表符号由 SVG 代码绘制。</dd>
+      </dl>
+    </section>
+
+    <section class="sec" id="sources">
+      <div class="sec-label"><h2>出处</h2></div>
+      <ol class="sources">
+      <li>Feld, American Journal of Sociology 96(6) (1991)</li>
+      <li>Hemenway, Mathematics Magazine 55(3) (1982)</li>
+      <li>Christakis &amp; Fowler, PLoS ONE (2010)</li>
+      </ol>
+    </section>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>winnielu</span><span>每日洞见 · 2026-12-22 · DNA #017</span></div></footer>
+</body>
+</html>

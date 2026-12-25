@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杰文斯悖论 · DNA #011 · 每日洞见存档</title>
+<style>
+:root{
+  --bg:#F6F5F2; --panel:#FFFFFF; --ink:#1F1E1B; --ink2:#3B3934; --muted:#77736B;
+  --line:#E4E1DA; --line2:#D3CFC6; --accent:#2B2A27;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;
+  font-feature-settings:"kern";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8a857b;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.12em;font-weight:600}
+.brand small{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--muted);margin-left:10px;font-weight:400}
+.head-meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* index */
+.intro{padding:56px 0 36px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:0 0 10px;letter-spacing:.04em}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;padding-bottom:72px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#eceae5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .thumb{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 30px -16px rgba(0,0,0,.4)}
+.thumb .badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#222;font-size:11px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;line-height:1.5;font-variant-numeric:tabular-nums}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:16px 0 6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .meta .dna-tag{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:11.5px;letter-spacing:.08em;line-height:1.7}
+.card .field{font-size:13px;color:var(--muted);margin-top:2px}
+.nw{white-space:nowrap}
+.card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.card h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px;letter-spacing:.02em}
+.card .hook{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:22px}
+
+/* detail */
+.issue-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.issue-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.issue-nav a,.issue-nav span.disabled{font-size:14px;color:var(--ink2);white-space:nowrap}
+.issue-nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.issue-nav span.disabled{color:#B5B1A8}
+.pn{display:flex;gap:22px;align-items:center}
+.pn .mid{color:var(--line2)}
+.back{font-family:var(--serif);letter-spacing:.08em}
+
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding-top:36px;padding-bottom:64px;align-items:start}
+.viewer{position:sticky;top:80px}
+.viewer-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.viewer-bar a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.viewer-bar a:hover{color:var(--ink)}
+.frame{height:calc(100vh - 124px);min-height:420px;overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#ECEAE5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 30px -20px rgba(0,0,0,.4);scrollbar-width:thin}
+.frame img{width:100%;height:auto;cursor:zoom-in}
+.viewer-bar .mobile-only{display:none}
+
+.content{min-width:0}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kicker .dna-no{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em}
+.title{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:12px 0 6px;letter-spacing:.03em}
+.subtitle{margin:0;color:var(--ink2);font-size:15px}
+.sec{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sec-label h2{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--muted);margin:0}
+.sec-label .note{font-size:12px;color:#9a958c}
+
+.prose{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose .lead{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin:0 0 1.2em;letter-spacing:.02em}
+.prose h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.9em 0 .7em;letter-spacing:.04em}
+.prose h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line2);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.25em 0;padding-left:.2em}
+.prose li::marker{color:#9a958c}
+.prose strong{font-weight:700}
+.prose .signoff{text-align:right;color:var(--ink2);margin-top:1.6em;font-family:var(--serif);letter-spacing:.04em}
+
+.dna{margin:0;display:grid;grid-template-columns:6.2em 1fr;column-gap:18px}
+.dna dt{font-size:14px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);letter-spacing:.06em}
+.dna dd{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink2)}
+.hex{white-space:nowrap}
+.sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .1em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.6)}
+.hex code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+
+.sources{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9;color:var(--ink2)}
+.sources li{margin:.3em 0;padding-left:.2em}
+.sources li::marker{color:#9a958c;font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{gap:32px}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .detail{grid-template-columns:1fr;gap:36px;padding-top:24px}
+  .viewer{position:static}
+  .frame{height:68vh;min-height:320px}
+  .viewer-bar .desktop-only{display:none}
+  .viewer-bar .mobile-only{display:inline}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .intro{padding:36px 0 26px}
+  .intro h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h2{font-size:18px}
+  .card .hook{font-size:13px}
+  .card .meta{font-size:12px;gap:3px 8px;margin-top:12px}
+
+  .title{font-size:30px}
+  .prose{font-size:16px}
+  .prose .lead{font-size:20px}
+  .dna{grid-template-columns:1fr;row-gap:0}
+  .dna dt{border-top:1px solid var(--line);padding:14px 0 2px;font-weight:600;color:var(--ink)}
+  .dna dd{border-top:0;padding:0 0 12px}
+  .issue-nav .wrap{height:50px}
+  .pn{gap:12px}
+  .issue-nav a,.issue-nav span.disabled{font-size:13px}
+  .site-foot .wrap{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="issue-nav"><div class="wrap">
+  <a class="back" href="../index.html">← 返回目录</a>
+  <div class="pn"><a href="010.html" title="2026-12-16 过度诊断">← 上一期 #010</a><span class="mid">|</span><a href="012.html" title="2026-12-18 红皇后假说">下一期 #012 →</a></div>
+</div></nav>
+<main class="wrap detail">
+  <aside class="viewer">
+    <div class="viewer-bar"><span>长图 · 1080×8080</span>
+      <a class="desktop-only" href="../images/2026-12-17-jevons-paradox-long.png" target="_blank" rel="noopener">点击图片查看原图 ↗</a>
+      <a class="mobile-only" href="../images/2026-12-17-jevons-paradox-long.png" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="frame"><a href="../images/2026-12-17-jevons-paradox-long.png" target="_blank" rel="noopener" title="点击查看原图"><img src="../images/2026-12-17-jevons-paradox-long.png" alt="2026-12-17 杰文斯悖论 完整长图" width="1080" height="8080"></a></div>
+  </aside>
+  <article class="content">
+    <div class="kicker"><span class="dna-no">DNA #011</span><time datetime="2026-12-17">2026-12-17</time><span>领域：经济学</span></div>
+    <h1 class="title">杰文斯悖论</h1>
+
+    <section class="sec" id="body">
+      <div class="sec-label"><h2>正文</h2></div>
+      <div class="prose">
+<p class="lead">提高效率，不一定省下资源；服务变便宜了，人们往往用得更多。</p>
+<h3>它挑战了什么假设</h3>
+<p>常识认为：机器越省煤、灯泡越省电、灌溉越省水，消耗的总量就越少。</p>
+<p>所以解决资源紧缺，靠的是提高效率。</p>
+<p>这个想法隐含一个假设：效率提高以后，人们使用这项服务的量基本不变。</p>
+<p>1865 年，英国经济学家威廉·斯坦利·杰文斯（William Stanley Jevons）指出，这个假设常常不成立。</p>
+<h3>为什么成立</h3>
+<p>杰文斯在《煤炭问题》（The Coal Question）第七章“论燃料的节约”中写道：以为节约用燃料就等于减少消耗，完全是观念上的混淆，“事实恰恰相反”。</p>
+<p>原因在于成本。效率提高，等于每单位服务变便宜了。</p>
+<ul>
+  <li>原来嫌贵而不做的事，现在值得做了。</li>
+  <li>原来只做一点的事，现在做得更多。</li>
+  <li>省下的资源，还会被用到新的地方。</li>
+</ul>
+<p>效率省下的那部分，被新增的用量吃回去，这叫<strong>回弹效应</strong>。回弹超过 100%，总量不降反升，就是<strong>杰文斯悖论</strong>。</p>
+<p>哈里·桑德斯（Harry Saunders）1992 年在《能源杂志》（The Energy Journal）上论证，在一些合理条件下，新古典增长理论也允许这种结果出现。</p>
+<p><strong>效率决定每单位资源能换来多少服务；总量还要看人们因此多用了多少服务。</strong></p>
+<h3>解释力</h3>
+<p><strong>英国七百年的照明。</strong> 罗杰·富凯（Roger Fouquet）和彼得·皮尔逊（Peter Pearson）2006 年在《能源杂志》估算：到 2000 年，英国照明服务的价格不到 1800 年的三千分之一；人均用光量是 1800 年的 6500 倍，全国照明总消耗是 1800 年的 25000 倍。光越来越便宜，人们就把夜晚照得更亮，也把灯装到更多地方。</p>
+<p><strong>堪萨斯的节水灌溉。</strong> 美国堪萨斯州曾补贴农户，把普通中心支轴喷灌换成更省水的下垂喷嘴系统。莉萨·普法伊弗（Lisa Pfeiffer）和 C.-Y. 辛西娅·林（C.-Y. Cynthia Lin）研究了当地的地下水抽取数据，成果发表于《环境经济与管理杂志》（2014）。他们发现，换成高效喷嘴后，农户转向更耗水的玉米，也扩大了灌溉面积，地下水抽取量反而增加。</p>
+<h3>预测力</h3>
+<p>下次看到“更高效”的新技术或补贴，可以先问：这项服务变便宜后，人们会不会多用？</p>
+<ul>
+  <li>如果人们对这项服务的需求还远没满足，或者很容易找到新用途，总消耗更容易上升，至少不会按效率提升的比例下降。</li>
+  <li>如果用量有硬性上限（比如定额、总量管制），或者需求已经饱和，效率提升更容易真正省下资源。</li>
+  <li>评估节能、节水政策，要看消耗总量有没有下降，别只看单位效率有没有提高。</li>
+</ul>
+<p>回弹不一定超过 100%。施莱希（Joachim Schleich）、米尔斯（Bradford Mills）和迪奇克（Elisabeth Dütschke）2014 年在《能源政策》（Energy Policy）上研究德国家庭换用节能灯泡，估算出的直接回弹平均约为 6%。所以要逐项测量，不能一概而论。</p>
+<h3>结尾</h3>
+<p><strong>省，不只取决于每一样东西用掉多少，还取决于我们因此多用了多少次。</strong></p>
+<p class="signoff">—— winnielu</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dna">
+      <div class="sec-label"><h2>视觉 DNA</h2></div>
+      <dl class="dna">
+      <dt>参考来源</dt>
+      <dd>① 明清农书与地方志里的木刻水利图、清代《耕织图》一类农事木刻（刀刻线条、田垄排线、水渠分汊）；② 传统木版年画的墨线加少量套色；③ 古代灌溉工程的渠系与闸口结构：干渠、支渠、分水闸。</dd>
+      <dt>我的转化</dt>
+      <dd>取木刻的刀痕线条和有限套色，但不画农事场景本身，而是把“渠系”变成版式骨架：正文左侧一条青色干渠自上而下流到底，每个小标题处设一座琥珀闸板的分水闸，并从闸口分出一条支渠通向标题，呼应“省下的水顺着更多支流流向更多用途”。主图是一条水渠经过闸口后分成无数支渠，铺满大片农田，远处灯火增多；中段对照图是一根蜡烛的暗屋与满屋吊灯、满街路灯的对比，对应照明例子。标题用草书，取水流动的笔势；正文用清晰的黑体保证手机阅读。没有复刻任何一幅原图的构图。</dd>
+      <dt>风格流派</dt>
+      <dd>木刻水利图 × 渠系闸口结构的浅石灰纸长图；纸面带细颗粒，靠干渠、闸口和田垄排线建立秩序。</dd>
+      <dt>配色</dt>
+      <dd>石灰纸 <span class="hex"><i class="sw" style="background:#E8E4D8"></i><code>#E8E4D8</code></span>、墨黑 <span class="hex"><i class="sw" style="background:#1E1C18"></i><code>#1E1C18</code></span>、正文 <span class="hex"><i class="sw" style="background:#34302A"></i><code>#34302A</code></span>、渠水青 <span class="hex"><i class="sw" style="background:#2A6B68"></i><code>#2A6B68</code></span>、闸板琥珀 <span class="hex"><i class="sw" style="background:#C9851C"></i><code>#C9851C</code></span>、琥珀深 <span class="hex"><i class="sw" style="background:#A86A10"></i><code>#A86A10</code></span>、田垄褐 <span class="hex"><i class="sw" style="background:#8A6A45"></i><code>#8A6A45</code></span>、金句底 <span class="hex"><i class="sw" style="background:#DED8C8"></i><code>#DED8C8</code></span>、页脚墨黑底 <span class="hex"><i class="sw" style="background:#1E1C18"></i><code>#1E1C18</code></span>。</dd>
+      <dt>标题字体</dt>
+      <dd>钟齐流江毛笔草体 Liu Jian Mao Cao（草书笔势），大标题四行，前两行墨黑 104px，后两行琥珀深 96px；小标题同字体 70px。</dd>
+      <dt>正文字体</dt>
+      <dd>霞鹜新晰黑 LXGW Neo XiHei Regular 35px、行高 1.9；加粗用霞鹜新晰黑 Plus（LXGW Neo XiHei Plus）；顶栏“每日洞见”与案例标签也用新晰黑 Bold。</dd>
+      <dt>版式</dt>
+      <dd>1080px 宽；顶部双线夹木刻排线的版头条，左“每日洞见”、右“二〇二六年十二月十七日”；标题下全宽主图，上下渐隐；正文左侧留 196px 放干渠与田垄排线，正文自 196px 起、右留 84px；小标题左侧对准分水闸与支渠；金句为浅底横块，上下墨线，左缘琥珀虚线条；列表符号为青色小渠加琥珀三角水口；案例标签为青色底纸色字方块；中段对照图加双线木刻边框；署名草书琥珀右对齐；页脚墨黑通栏，上方一排琥珀虚线，左草书 winnielu，右“每日洞见 · 2026-12-17 · DNA #011”。</dd>
+      <dt>插图画法</dt>
+      <dd>AI 生成的木刻版画（墨线刀痕、木纹、墨黑+琥珀+青色套色），图中无文字。主图：左侧窄渠经闸口流出，向右分成许多支渠，灌溉大片农田，右上远处村落灯火点点。中段方形对照图：左半一烛照暗屋，右半满屋吊灯、窗外满街路灯，中间一道木刻花边分隔。干渠、分水闸、田垄、列表符号由 SVG/CSS 代码绘制。</dd>
+      </dl>
+    </section>
+
+    <section class="sec" id="sources">
+      <div class="sec-label"><h2>出处</h2></div>
+      <ol class="sources">
+      <li>Jevons《The Coal Question》第七章 (1865)</li>
+      <li>Saunders, The Energy Journal 13(4) (1992)</li>
+      <li>Fouquet &amp; Pearson, The Energy Journal 27(1) (2006)</li>
+      <li>Pfeiffer &amp; Lin, Journal of Environmental Economics and Management 67(2) (2014)</li>
+      <li>Schleich, Mills &amp; Dütschke, Energy Policy 72 (2014)</li>
+      </ol>
+    </section>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>winnielu</span><span>每日洞见 · 2026-12-17 · DNA #011</span></div></footer>
+</body>
+</html>

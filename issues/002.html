@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鲍莫尔成本病（重做版） · DNA #002 · 每日洞见存档</title>
+<style>
+:root{
+  --bg:#F6F5F2; --panel:#FFFFFF; --ink:#1F1E1B; --ink2:#3B3934; --muted:#77736B;
+  --line:#E4E1DA; --line2:#D3CFC6; --accent:#2B2A27;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;
+  font-feature-settings:"kern";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8a857b;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.12em;font-weight:600}
+.brand small{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--muted);margin-left:10px;font-weight:400}
+.head-meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* index */
+.intro{padding:56px 0 36px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:0 0 10px;letter-spacing:.04em}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;padding-bottom:72px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#eceae5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .thumb{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 30px -16px rgba(0,0,0,.4)}
+.thumb .badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#222;font-size:11px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;line-height:1.5;font-variant-numeric:tabular-nums}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:16px 0 6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .meta .dna-tag{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:11.5px;letter-spacing:.08em;line-height:1.7}
+.card .field{font-size:13px;color:var(--muted);margin-top:2px}
+.nw{white-space:nowrap}
+.card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.card h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px;letter-spacing:.02em}
+.card .hook{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:22px}
+
+/* detail */
+.issue-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.issue-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.issue-nav a,.issue-nav span.disabled{font-size:14px;color:var(--ink2);white-space:nowrap}
+.issue-nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.issue-nav span.disabled{color:#B5B1A8}
+.pn{display:flex;gap:22px;align-items:center}
+.pn .mid{color:var(--line2)}
+.back{font-family:var(--serif);letter-spacing:.08em}
+
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding-top:36px;padding-bottom:64px;align-items:start}
+.viewer{position:sticky;top:80px}
+.viewer-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.viewer-bar a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.viewer-bar a:hover{color:var(--ink)}
+.frame{height:calc(100vh - 124px);min-height:420px;overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#ECEAE5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 30px -20px rgba(0,0,0,.4);scrollbar-width:thin}
+.frame img{width:100%;height:auto;cursor:zoom-in}
+.viewer-bar .mobile-only{display:none}
+
+.content{min-width:0}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kicker .dna-no{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em}
+.title{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:12px 0 6px;letter-spacing:.03em}
+.subtitle{margin:0;color:var(--ink2);font-size:15px}
+.sec{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sec-label h2{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--muted);margin:0}
+.sec-label .note{font-size:12px;color:#9a958c}
+
+.prose{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose .lead{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin:0 0 1.2em;letter-spacing:.02em}
+.prose h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.9em 0 .7em;letter-spacing:.04em}
+.prose h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line2);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.25em 0;padding-left:.2em}
+.prose li::marker{color:#9a958c}
+.prose strong{font-weight:700}
+.prose .signoff{text-align:right;color:var(--ink2);margin-top:1.6em;font-family:var(--serif);letter-spacing:.04em}
+
+.dna{margin:0;display:grid;grid-template-columns:6.2em 1fr;column-gap:18px}
+.dna dt{font-size:14px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);letter-spacing:.06em}
+.dna dd{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink2)}
+.hex{white-space:nowrap}
+.sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .1em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.6)}
+.hex code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+
+.sources{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9;color:var(--ink2)}
+.sources li{margin:.3em 0;padding-left:.2em}
+.sources li::marker{color:#9a958c;font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{gap:32px}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .detail{grid-template-columns:1fr;gap:36px;padding-top:24px}
+  .viewer{position:static}
+  .frame{height:68vh;min-height:320px}
+  .viewer-bar .desktop-only{display:none}
+  .viewer-bar .mobile-only{display:inline}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .intro{padding:36px 0 26px}
+  .intro h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h2{font-size:18px}
+  .card .hook{font-size:13px}
+  .card .meta{font-size:12px;gap:3px 8px;margin-top:12px}
+
+  .title{font-size:30px}
+  .prose{font-size:16px}
+  .prose .lead{font-size:20px}
+  .dna{grid-template-columns:1fr;row-gap:0}
+  .dna dt{border-top:1px solid var(--line);padding:14px 0 2px;font-weight:600;color:var(--ink)}
+  .dna dd{border-top:0;padding:0 0 12px}
+  .issue-nav .wrap{height:50px}
+  .pn{gap:12px}
+  .issue-nav a,.issue-nav span.disabled{font-size:13px}
+  .site-foot .wrap{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="issue-nav"><div class="wrap">
+  <a class="back" href="../index.html">← 返回目录</a>
+  <div class="pn"><a href="001.html" title="2026-12-08 鲍莫尔成本病">← 上一期 #001</a><span class="mid">|</span><a href="003.html" title="2026-12-09 布雷斯悖论">下一期 #003 →</a></div>
+</div></nav>
+<main class="wrap detail">
+  <aside class="viewer">
+    <div class="viewer-bar"><span>长图 · 1080×7961</span>
+      <a class="desktop-only" href="../images/2026-12-08-cost-disease-long-002.png" target="_blank" rel="noopener">点击图片查看原图 ↗</a>
+      <a class="mobile-only" href="../images/2026-12-08-cost-disease-long-002.png" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="frame"><a href="../images/2026-12-08-cost-disease-long-002.png" target="_blank" rel="noopener" title="点击查看原图"><img src="../images/2026-12-08-cost-disease-long-002.png" alt="2026-12-08 鲍莫尔成本病（重做版） 完整长图" width="1080" height="7961"></a></div>
+  </aside>
+  <article class="content">
+    <div class="kicker"><span class="dna-no">DNA #002</span><time datetime="2026-12-08">2026-12-08</time><span>领域：经济学</span></div>
+    <h1 class="title">鲍莫尔成本病（重做版）</h1>
+
+    <section class="sec" id="body">
+      <div class="sec-label"><h2>正文</h2></div>
+      <div class="prose">
+<p class="lead">服务越贵，可能恰恰因为别的行业进步太快。</p>
+<h3>它挑战了什么假设</h3>
+<p>家长一算账就会发现：手机、电视一年比一年便宜，可孩子的课外辅导、请人看护老人、去医院看病，却一年比一年贵。</p>
+<p>我们习惯的解释是：这些行业管理乱、中间环节多、有人在牟利。只要整治一番，价格就该降下来。</p>
+<p>经济学家鲍莫尔给出了另一种解释：这些服务贵，一部分原因正是工厂和科技行业太能干了。</p>
+<h3>为什么成立</h3>
+<p>鲍莫尔和鲍文在 1966 年合著的《表演艺术：经济困境》里研究交响乐团，发现了一个规律。鲍莫尔 1967 年在《美国经济评论》发表论文，把规律推广开来；2012 年他又写了《成本病：为什么电脑越来越便宜，医疗却没有》。</p>
+<p>核心机制是这样的：</p>
+<ul>
+  <li>制造业、科技业靠机器和技术，一个人一小时能生产的东西越来越多，产品就变便宜。</li>
+  <li>这些行业的工资随之提高，其他行业要留住人，也得跟着涨工资。</li>
+  <li>理发、护理、上课、演出这类服务，产出本身就是人的时间，很难靠机器压缩。</li>
+  <li>工资涨了，效率没涨，成本就只能一路往上走。</li>
+</ul>
+<p>他最著名的例子是弦乐四重奏：四个人演奏半小时莫扎特，两百年前要两个工时，今天还是两个工时。</p>
+<p><strong>所以，有些服务越来越贵，根源不在它自己，在它身边跑得太快的行业。</strong></p>
+<h3>解释力</h3>
+<p><strong>医疗。</strong> 2021 年《International Journal for Equity in Health》一项研究（作者 Linan Wang、Yuqian Chen）用 2010—2017 年中国 30 个省级行政区的数据，发现成本病显著推高了医疗费用增长。</p>
+<p><strong>现场演出。</strong> 鲍莫尔最早就是从交响乐团的财务困境里发现这个规律的：录音能把一次演奏复制给无数听众，现场演出却复制不了。一场音乐会需要多少乐手、多长时间，和两百年前差不多，成本却跟着社会工资一起涨。</p>
+<h3>预测力</h3>
+<p>下次遇到一项越来越贵的服务，可以问一个问题：</p>
+<p><strong>它能不能在不降低质量的前提下，减少所需的人力时间？</strong></p>
+<ul>
+  <li>能，比如录播课、自助结账，价格有机会降下来。</li>
+  <li>不能，比如一对一陪伴、现场演奏、床边护理，就该预期它的价格继续跑赢手机、电视这类工业品。</li>
+</ul>
+<p>由此可以推一个判断：AI 普及之后，写代码、做设计这类能被工具放大的工作，相对价格可能下降；需要真人在场的照护、陪练、现场服务，相对价格可能继续上升。</p>
+<h3>结尾</h3>
+<p>下次嫌一项服务太贵，先问一句：它省得掉人的时间吗？</p>
+<p class="signoff">—— winnielu</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dna">
+      <div class="sec-label"><h2>视觉 DNA</h2></div>
+      <dl class="dna">
+      <dt>参考来源</dt>
+      <dd>① 奥托·纽拉特 Isotype 图形统计（用重复图标计数代替数字）；② 会计账簿/簿记格式（行线、合计行的双下划线）；③ 19 世纪铜版蚀刻科学插图（交叉排线、单色加一点朱红）。</dd>
+      <dt>我的转化</dt>
+      <dd>不照搬任何一种外观，而是让版式本身“演示”成本病。左侧页边有两条贯穿全文的刻度尺：朱红“工业”尺的刻度一路越排越密，最后挤成条码（效率加速）；墨黑“人力”尺的刻度从头到尾等距不变（工时省不下来）。每个小标题上方有一行 Isotype 计数：4 个小人始终不变，旁边的红色产品方块从 4→8→16→32→64 一节翻一倍，而且越来越小（越造越多、越便宜）。金句做成账本的“合计行”（黑细线在上，红双线在下），表示“结论就是这笔账的总数”。机制四条做成一条红色因果链，最后一个节点是实心点（成本上涨）。“能/不能”做成账本的左右两栏，配灰色下降三角和红色上升三角。“家长一算账”这个开头本身就是记账的语境。</dd>
+      <dt>风格流派</dt>
+      <dd>图形统计（Isotype）× 簿记账页 × 铜版蚀刻插图的编辑型长图；暖白纸面，没有色块背景，靠线条和刻度建立秩序。</dd>
+      <dt>配色</dt>
+      <dd>纸 <span class="hex"><i class="sw" style="background:#F6F3EA"></i><code>#F6F3EA</code></span>、墨黑 <span class="hex"><i class="sw" style="background:#1B1A17"></i><code>#1B1A17</code></span>、朱红 <span class="hex"><i class="sw" style="background:#D23A22"></i><code>#D23A22</code></span>、石墨灰 <span class="hex"><i class="sw" style="background:#8C877C"></i><code>#8C877C</code></span>、发丝线 <span class="hex"><i class="sw" style="background:#CFC8B8"></i><code>#CFC8B8</code></span>。</dd>
+      <dt>标题字体</dt>
+      <dd>得意黑 Smiley Sans Oblique（斜体窄几何黑，表现速度感）；大标题三行三级：150px 墨黑 / 96px 灰 / 96px 朱红，下接账本双线。</dd>
+      <dt>正文字体</dt>
+      <dd>霞鹜文楷 LXGW WenKai Regular/Medium（手写账本感），36px、行高 1.88、字距 .015em；日期编号用 IBM Plex Mono Medium。</dd>
+      <dt>版式</dt>
+      <dd>标题区左右留白 80px；正文区左侧留出 200px 页边放双刻度尺（顶端一个红齿轮、一个黑小人图标），正文栏约 800px。小标题 74px，下方黑色细线；加粗词变朱红 Medium；页脚是双细线下的通栏，左边得意黑 winnielu，右边灰色文楷加等宽数字。没有色块，没有英文装饰页眉。</dd>
+      <dt>插图画法</dt>
+      <dd>AI 生成的铜版蚀刻风（黑色交叉排线，只有一处朱红）。全宽主图：静止、刻画精细的四重奏（乐谱架是朱红）坐在前景，背景是拖着速度线、模糊飞驰的电视流水线，用正片叠底加上下渐隐融进纸面。中段圆形小图：护士握着病人的手，只有墙上的钟是朱红，用径向渐隐。图标和刻度尺由 SVG 代码绘制。</dd>
+      </dl>
+    </section>
+
+    <section class="sec" id="sources">
+      <div class="sec-label"><h2>出处</h2></div>
+      <ol class="sources">
+      <li>Baumol &amp; Bowen《Performing Arts: The Economic Dilemma》(1966)</li>
+      <li>Baumol, American Economic Review (1967)</li>
+      <li>Baumol《The Cost Disease》(2012)</li>
+      </ol>
+    </section>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>winnielu</span><span>每日洞见 · 2026-12-08 · DNA #002</span></div></footer>
+</body>
+</html>

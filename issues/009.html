@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幸存者偏差 · DNA #009 · 每日洞见存档</title>
+<style>
+:root{
+  --bg:#F6F5F2; --panel:#FFFFFF; --ink:#1F1E1B; --ink2:#3B3934; --muted:#77736B;
+  --line:#E4E1DA; --line2:#D3CFC6; --accent:#2B2A27;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;
+  font-feature-settings:"kern";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8a857b;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.12em;font-weight:600}
+.brand small{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--muted);margin-left:10px;font-weight:400}
+.head-meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* index */
+.intro{padding:56px 0 36px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:0 0 10px;letter-spacing:.04em}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;padding-bottom:72px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#eceae5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .thumb{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 30px -16px rgba(0,0,0,.4)}
+.thumb .badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#222;font-size:11px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;line-height:1.5;font-variant-numeric:tabular-nums}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:16px 0 6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .meta .dna-tag{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:11.5px;letter-spacing:.08em;line-height:1.7}
+.card .field{font-size:13px;color:var(--muted);margin-top:2px}
+.nw{white-space:nowrap}
+.card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.card h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px;letter-spacing:.02em}
+.card .hook{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:22px}
+
+/* detail */
+.issue-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.issue-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.issue-nav a,.issue-nav span.disabled{font-size:14px;color:var(--ink2);white-space:nowrap}
+.issue-nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.issue-nav span.disabled{color:#B5B1A8}
+.pn{display:flex;gap:22px;align-items:center}
+.pn .mid{color:var(--line2)}
+.back{font-family:var(--serif);letter-spacing:.08em}
+
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding-top:36px;padding-bottom:64px;align-items:start}
+.viewer{position:sticky;top:80px}
+.viewer-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.viewer-bar a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.viewer-bar a:hover{color:var(--ink)}
+.frame{height:calc(100vh - 124px);min-height:420px;overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#ECEAE5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 30px -20px rgba(0,0,0,.4);scrollbar-width:thin}
+.frame img{width:100%;height:auto;cursor:zoom-in}
+.viewer-bar .mobile-only{display:none}
+
+.content{min-width:0}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kicker .dna-no{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em}
+.title{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:12px 0 6px;letter-spacing:.03em}
+.subtitle{margin:0;color:var(--ink2);font-size:15px}
+.sec{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sec-label h2{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--muted);margin:0}
+.sec-label .note{font-size:12px;color:#9a958c}
+
+.prose{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose .lead{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin:0 0 1.2em;letter-spacing:.02em}
+.prose h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.9em 0 .7em;letter-spacing:.04em}
+.prose h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line2);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.25em 0;padding-left:.2em}
+.prose li::marker{color:#9a958c}
+.prose strong{font-weight:700}
+.prose .signoff{text-align:right;color:var(--ink2);margin-top:1.6em;font-family:var(--serif);letter-spacing:.04em}
+
+.dna{margin:0;display:grid;grid-template-columns:6.2em 1fr;column-gap:18px}
+.dna dt{font-size:14px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);letter-spacing:.06em}
+.dna dd{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink2)}
+.hex{white-space:nowrap}
+.sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .1em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.6)}
+.hex code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+
+.sources{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9;color:var(--ink2)}
+.sources li{margin:.3em 0;padding-left:.2em}
+.sources li::marker{color:#9a958c;font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{gap:32px}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .detail{grid-template-columns:1fr;gap:36px;padding-top:24px}
+  .viewer{position:static}
+  .frame{height:68vh;min-height:320px}
+  .viewer-bar .desktop-only{display:none}
+  .viewer-bar .mobile-only{display:inline}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .intro{padding:36px 0 26px}
+  .intro h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h2{font-size:18px}
+  .card .hook{font-size:13px}
+  .card .meta{font-size:12px;gap:3px 8px;margin-top:12px}
+
+  .title{font-size:30px}
+  .prose{font-size:16px}
+  .prose .lead{font-size:20px}
+  .dna{grid-template-columns:1fr;row-gap:0}
+  .dna dt{border-top:1px solid var(--line);padding:14px 0 2px;font-weight:600;color:var(--ink)}
+  .dna dd{border-top:0;padding:0 0 12px}
+  .issue-nav .wrap{height:50px}
+  .pn{gap:12px}
+  .issue-nav a,.issue-nav span.disabled{font-size:13px}
+  .site-foot .wrap{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="issue-nav"><div class="wrap">
+  <a class="back" href="../index.html">← 返回目录</a>
+  <div class="pn"><a href="008.html" title="2026-12-13 古德哈特定律">← 上一期 #008</a><span class="mid">|</span><a href="010.html" title="2026-12-16 过度诊断">下一期 #010 →</a></div>
+</div></nav>
+<main class="wrap detail">
+  <aside class="viewer">
+    <div class="viewer-bar"><span>长图 · 1080×3411</span>
+      <a class="desktop-only" href="../images/2026-12-14-survivorship-long.png" target="_blank" rel="noopener">点击图片查看原图 ↗</a>
+      <a class="mobile-only" href="../images/2026-12-14-survivorship-long.png" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="frame"><a href="../images/2026-12-14-survivorship-long.png" target="_blank" rel="noopener" title="点击查看原图"><img src="../images/2026-12-14-survivorship-long.png" alt="2026-12-14 幸存者偏差 完整长图" width="1080" height="3411"></a></div>
+  </aside>
+  <article class="content">
+    <div class="kicker"><span class="dna-no">DNA #009</span><time datetime="2026-12-14">2026-12-14</time><span>领域：历史 / 统计</span></div>
+    <h1 class="title">幸存者偏差</h1>
+
+    <section class="sec" id="body">
+      <div class="sec-label"><h2>正文</h2></div>
+      <div class="prose">
+<p class="lead">只看活下来的样本，会把伤位置判反。</p>
+<h3>它挑战了什么假设</h3>
+<p>战时工程师看着返航飞机满身弹孔，直觉是：弹孔最密的机翼和机身该加钢。常识相信，眼睛见到的损伤分布，就是该补强的地方；看不见的，仿佛就不重要。</p>
+<h3>为什么成立</h3>
+<p>二战期间，统计学家瓦尔德（Abraham Wald）在美国统计研究组研究飞机防护。关键一步，是把<strong>没能飞回来的飞机</strong>也算进推理：被打中引擎、驾驶舱却几乎看不到返航样本，不是因为那里打不中，恰恰可能是因为打中了就回不来。</p>
+<p>曼格尔与萨马涅戈 1984 年在《美国统计协会杂志》系统整理了瓦尔德这批备忘录。</p>
+<p><strong>防护应优先加在返航机上弹孔稀疏的部位，而不是最密的部位。</strong>看得见的弹孔，是幸存者偏差留下的地图；密的地方，往往是“打了也能回来”的地方。</p>
+<p>偏差不在炮弹，而在抽样：你的表格只收录了还能飞回基地的机身。样本本身已经做了一次生死筛选。</p>
+<h3>解释力</h3>
+<p><strong>创业课与方法论。</strong> 书架上全是成功公司的故事，失败公司很少留下同等详细的“弹孔图”。照着幸存者的共性学，可能学到的是无关痛痒的表面特征，却漏掉真正致命的那几枪。</p>
+<p><strong>医疗与风险。</strong> 只统计来就诊、能随访的病人，会低估那些根本来不了、或很快失访的结局。医院里的“典型病例”，不等于人群里的典型风险。活着走进诊室的人，已经是一条筛选后的曲线。</p>
+<h3>预测力</h3>
+<p>做判断前先问：<strong>哪些样本按设计就不会出现在我的桌子上？</strong></p>
+<ul>
+  <li>若缺席者恰好是最糟结局，眼前的热力图往往是反的</li>
+  <li>补强或学习的重点，应放在“看不见却致命”的区域，并用外部数据、登记系统或强制回访去补洞</li>
+</ul>
+<p>下次只拿到成功案例时，先把失败和沉默的位置留白，再决定钢甲钉在哪。缺席，本身就是数据。先画出缺席者，再相信热力图。否则你加固的，可能只是本来就扛得住的地方。</p>
+<p class="signoff">—— winnielu</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dna">
+      <div class="sec-label"><h2>视觉 DNA</h2></div>
+      <dl class="dna">
+      <dt>参考来源</dt>
+      <dd>① 蓝晒（cyanotype）建筑/航空图纸：普蓝底、白线负像、纸边渗化；② 二战战斗机侧视剖面；③ 图纸标题栏与定位圈。</dd>
+      <dt>我的转化</dt>
+      <dd>蓝晒图不画“该加钢的密弹孔”，而画瓦尔德的反直觉：返航机上弹孔密的地方往往是扛得住的地方；引擎与驾驶舱附近用琥珀色定位圈标出“稀疏却致命”的区域。外框双线像图板，顶栏是图纸名与 DNA 编号；小标题前的白圆是弹孔记号；金句做成琥珀色警示框。深普蓝底让“看不见的样本”成为底色本身。</dd>
+      <dt>风格流派</dt>
+      <dd>蓝晒氰版航空图纸 × 幸存者偏差示意图的深色技术长图。</dd>
+      <dt>配色</dt>
+      <dd>普蓝底 <span class="hex"><i class="sw" style="background:#0A3A5C"></i><code>#0A3A5C</code></span>、中蓝 <span class="hex"><i class="sw" style="background:#1A5F7A"></i><code>#1A5F7A</code></span>、雾蓝 <span class="hex"><i class="sw" style="background:#7BA3B5"></i><code>#7BA3B5</code></span>、图纸白 <span class="hex"><i class="sw" style="background:#E6F2F5"></i><code>#E6F2F5</code></span>、墨蓝字 <span class="hex"><i class="sw" style="background:#0C2C40"></i><code>#0C2C40</code></span>、琥珀定位 <span class="hex"><i class="sw" style="background:#E0A84A"></i><code>#E0A84A</code></span>、辅助线 <span class="hex"><i class="sw" style="background:#9BB8C7"></i><code>#9BB8C7</code></span>。</dd>
+      <dt>标题字体</dt>
+      <dd>Noto Serif CJK SC SemiBold，大标题约 68px，“会把伤位置”琥珀。</dd>
+      <dt>正文字体</dt>
+      <dd>霞鹜文楷 LXGW WenKai Regular 35px、行高约 1.92；加粗用 SemiBold 宋；图名栏用 Barlow Condensed SemiBold。</dd>
+      <dt>版式</dt>
+      <dd>深色蓝晒底+蓝图网格+内外双线图框；顶栏左右分置图名与编号；主图白线负像；小标题弹孔圆+淡出线；页脚细分隔，左 winnielu，右“每日洞见 · 2026-12-14 · DNA #009”。</dd>
+      <dt>插图画法</dt>
+      <dd>AI 生成的蓝晒飞机侧视（无文字）：密白点弹孔分布在机翼与后机身，引擎与座舱附近更稀并以琥珀圈标出；图框与网格由 HTML/CSS 绘制。</dd>
+      </dl>
+    </section>
+
+    <section class="sec" id="sources">
+      <div class="sec-label"><h2>出处</h2></div>
+      <ol class="sources">
+      <li>Wald, Statistical Research Group memoranda (WWII)</li>
+      <li>Mangel &amp; Samaniego, Journal of the American Statistical Association 79(386) (1984)</li>
+      </ol>
+    </section>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>winnielu</span><span>每日洞见 · 2026-12-14 · DNA #009</span></div></footer>
+</body>
+</html>
