@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>辛普森悖论 · DNA #021 · 每日洞见存档</title>
+<style>
+:root{
+  --bg:#F6F5F2; --panel:#FFFFFF; --ink:#1F1E1B; --ink2:#3B3934; --muted:#77736B;
+  --line:#E4E1DA; --line2:#D3CFC6; --accent:#2B2A27;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;
+  font-feature-settings:"kern";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8a857b;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.12em;font-weight:600}
+.brand small{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--muted);margin-left:10px;font-weight:400}
+.head-meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* index */
+.intro{padding:56px 0 36px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:0 0 10px;letter-spacing:.04em}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;padding-bottom:72px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#eceae5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .thumb{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 30px -16px rgba(0,0,0,.4)}
+.thumb .badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#222;font-size:11px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;line-height:1.5;font-variant-numeric:tabular-nums}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:16px 0 6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .meta .dna-tag{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:11.5px;letter-spacing:.08em;line-height:1.7}
+.card .field{font-size:13px;color:var(--muted);margin-top:2px}
+.nw{white-space:nowrap}
+.card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.card h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px;letter-spacing:.02em}
+.card .hook{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:22px}
+
+/* detail */
+.issue-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.issue-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.issue-nav a,.issue-nav span.disabled{font-size:14px;color:var(--ink2);white-space:nowrap}
+.issue-nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.issue-nav span.disabled{color:#B5B1A8}
+.pn{display:flex;gap:22px;align-items:center}
+.pn .mid{color:var(--line2)}
+.back{font-family:var(--serif);letter-spacing:.08em}
+
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding-top:36px;padding-bottom:64px;align-items:start}
+.viewer{position:sticky;top:80px}
+.viewer-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.viewer-bar a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.viewer-bar a:hover{color:var(--ink)}
+.frame{height:calc(100vh - 124px);min-height:420px;overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#ECEAE5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 30px -20px rgba(0,0,0,.4);scrollbar-width:thin}
+.frame img{width:100%;height:auto;cursor:zoom-in}
+.viewer-bar .mobile-only{display:none}
+
+.content{min-width:0}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kicker .dna-no{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em}
+.title{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:12px 0 6px;letter-spacing:.03em}
+.subtitle{margin:0;color:var(--ink2);font-size:15px}
+.sec{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sec-label h2{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--muted);margin:0}
+.sec-label .note{font-size:12px;color:#9a958c}
+
+.prose{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose .lead{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin:0 0 1.2em;letter-spacing:.02em}
+.prose h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.9em 0 .7em;letter-spacing:.04em}
+.prose h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line2);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.25em 0;padding-left:.2em}
+.prose li::marker{color:#9a958c}
+.prose strong{font-weight:700}
+.prose .signoff{text-align:right;color:var(--ink2);margin-top:1.6em;font-family:var(--serif);letter-spacing:.04em}
+
+.dna{margin:0;display:grid;grid-template-columns:6.2em 1fr;column-gap:18px}
+.dna dt{font-size:14px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);letter-spacing:.06em}
+.dna dd{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink2)}
+.hex{white-space:nowrap}
+.sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .1em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.6)}
+.hex code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+
+.sources{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9;color:var(--ink2)}
+.sources li{margin:.3em 0;padding-left:.2em}
+.sources li::marker{color:#9a958c;font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{gap:32px}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .detail{grid-template-columns:1fr;gap:36px;padding-top:24px}
+  .viewer{position:static}
+  .frame{height:68vh;min-height:320px}
+  .viewer-bar .desktop-only{display:none}
+  .viewer-bar .mobile-only{display:inline}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .intro{padding:36px 0 26px}
+  .intro h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h2{font-size:18px}
+  .card .hook{font-size:13px}
+  .card .meta{font-size:12px;gap:3px 8px;margin-top:12px}
+
+  .title{font-size:30px}
+  .prose{font-size:16px}
+  .prose .lead{font-size:20px}
+  .dna{grid-template-columns:1fr;row-gap:0}
+  .dna dt{border-top:1px solid var(--line);padding:14px 0 2px;font-weight:600;color:var(--ink)}
+  .dna dd{border-top:0;padding:0 0 12px}
+  .issue-nav .wrap{height:50px}
+  .pn{gap:12px}
+  .issue-nav a,.issue-nav span.disabled{font-size:13px}
+  .site-foot .wrap{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="issue-nav"><div class="wrap">
+  <a class="back" href="../index.html">← 返回目录</a>
+  <div class="pn"><a href="020.html" title="2026-12-25 高利用率悖论">← 上一期 #020</a><span class="mid">|</span><span class="disabled">下一期 →</span></div>
+</div></nav>
+<main class="wrap detail">
+  <aside class="viewer">
+    <div class="viewer-bar"><span>长图 · 1080×4939</span>
+      <a class="desktop-only" href="../images/2026-12-26-辛普森悖论-long.png" target="_blank" rel="noopener">点击图片查看原图 ↗</a>
+      <a class="mobile-only" href="../images/2026-12-26-辛普森悖论-long.png" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="frame"><a href="../images/2026-12-26-辛普森悖论-long.png" target="_blank" rel="noopener" title="点击查看原图"><img src="../images/2026-12-26-辛普森悖论-long.png" alt="2026-12-26 辛普森悖论 完整长图" width="1080" height="4939"></a></div>
+  </aside>
+  <article class="content">
+    <div class="kicker"><span class="dna-no">DNA #021</span><time datetime="2026-12-26">2026-12-26</time><span>领域：统计学</span></div>
+    <h1 class="title">辛普森悖论</h1>
+
+    <section class="sec" id="body">
+      <div class="sec-label"><h2>正文</h2></div>
+      <div class="prose">
+<p class="lead">合在一起看，结论可能和每一组里看到的正好相反。</p>
+<h3>它挑战了什么假设</h3>
+<p>人们默认，如果一件事在每个小组里都成立，把这些小组合起来，结论也应该一样。比较两种疗法、两批申请人或两个团队时，看总的成功率、总的录取率，似乎最公平，也最不容易被局部数字带偏。</p>
+<p>这个默认会翻车。分组之后每一组里的方向一致，合并之后方向却可以反过来。</p>
+<h3>为什么成立</h3>
+<p>英国统计学家爱德华·辛普森（E. H. Simpson）在 1951 年发表于《皇家统计学会会刊》B 辑的论文《列联表中交互作用的解释》里讨论过这类现象。后来人们把它叫做辛普森悖论（Simpson's paradox）。</p>
+<p>原因通常是第三件事在暗中起作用。各组的人数不一样，而且某一组本身就更容易成功，或更容易失败。如果一方更多落在难的那一组，它的总成绩就会被拉低，哪怕它在每一组里都更好。</p>
+<p><strong>总数把不同难度的组别按不同比例混在一起，混出来的高低，可以和组内的高低相反。</strong></p>
+<h3>解释力</h3>
+<ul>
+  <li><strong>伯克利研究生录取。</strong> 比克尔、哈梅尔和奥康奈尔（Bickel, Hammel &amp; O'Connell）1975 年在《科学》（Science）上分析加州大学伯克利分校 1973 年秋季的研究生录取。把全校合在一起看，女性的录取率明显低于男性，像是存在对女性的偏见。按院系拆开后，很少有院系显示出对女性的显著不利，偏向女性和偏向男性的院系差不多一样多。若按院系各自做决定这一事实来合并，结果甚至是对女性有小幅但统计上显著的偏向。汇总差距主要来自女性更多申请了本身就更难进的院系。</li>
+  <li><strong>肾结石手术。</strong> 查里格等人（Charig et al.）1986 年在《英国医学杂志》（BMJ）比较了开放手术和经皮肾镜取石的成功率。朱利叶斯和穆利（Julious &amp; Mullee）1994 年在同一杂志指出：合计来看，经皮肾镜的成功率更高。按结石大小拆开后，无论小结石还是大结石，开放手术的成功率都更高。原因是两种手术接到的病人构成不同：经皮肾镜更多用于较小、本来就更容易处理的结石。</li>
+</ul>
+<h3>预测力</h3>
+<p>下次看到“总体成功率更高”的排名，先问一句：两边面对的是不是同一类难度？如果一组更多处理容易的个案，另一组更多处理困难的个案，总体排名就可能把组内的优劣说反。</p>
+<p>可以做一个核对：把数据按那个会影响结果的因素拆开。若每一组里的方向都和总数相反，就不要用总数下结论；若拆开后方向不变，总数才比较可信。医院比较疗法、学校比较录取、公司比较团队产出，都适用这个检查。</p>
+<h3>结尾</h3>
+<p><strong>看合在一起的数字之前，先问它们是不是从同一种难度里加出来的。</strong></p>
+<p class="signoff">—— winnielu</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dna">
+      <div class="sec-label"><h2>视觉 DNA</h2></div>
+      <dl class="dna">
+      <dt>参考来源</dt>
+      <dd>① 修拉（Georges Seurat）的点彩/分色主义：近看是分开的色点，远看被眼睛混成另一种颜色；② 古罗马与拜占庭的马赛克镶嵌（opus tessellatum）和灰缝；③ 统计列联表的方格。</dd>
+      <dt>我的转化</dt>
+      <dd>不画修拉的人物风景，也不复原古代马赛克墙面。把“分开看与合起来看，颜色会变”改成辛普森悖论的机制：左侧两只分盘里青绿占优，右侧合池后珊瑚反而占优。左右页边做成两条竖向镶嵌柱，左柱以青绿为主、偶有珊瑚，右柱以珊瑚为主、偶有青绿，让分组与合并的反转贯穿全页。小标题后的虚线、图框和列表左侧的窄条都用同样的方砖灰缝，而不是换一套装饰。</dd>
+      <dt>风格流派</dt>
+      <dd>点彩光学混合 × 马赛克镶嵌 × 列联表方格的瓷青浅底长图；纸面是淡瓷青并铺极淡方格，靠两侧镶嵌柱、砖缝图框和分组色块建立秩序，冷静、精密，像一张被拆开又合拢的统计图版。</dd>
+      <dt>配色</dt>
+      <dd>瓷青底 <span class="hex"><i class="sw" style="background:#E4ECEF"></i><code>#E4ECEF</code></span>、深瓷青 <span class="hex"><i class="sw" style="background:#D5E0E4"></i><code>#D5E0E4</code></span>、灰缝 <span class="hex"><i class="sw" style="background:#C3D0D5"></i><code>#C3D0D5</code></span>、墨色 <span class="hex"><i class="sw" style="background:#243038"></i><code>#243038</code></span>、正文 <span class="hex"><i class="sw" style="background:#2C3A42"></i><code>#2C3A42</code></span>、分组青绿 <span class="hex"><i class="sw" style="background:#0E6B68"></i><code>#0E6B68</code></span>（深 <span class="hex"><i class="sw" style="background:#0A4F4D"></i><code>#0A4F4D</code></span>）、合并珊瑚 <span class="hex"><i class="sw" style="background:#D9543E"></i><code>#D9543E</code></span>（深 <span class="hex"><i class="sw" style="background:#B13E2C"></i><code>#B13E2C</code></span>）、旧金 <span class="hex"><i class="sw" style="background:#B8924A"></i><code>#B8924A</code></span> / <span class="hex"><i class="sw" style="background:#C4A15A"></i><code>#C4A15A</code></span>、卡片 <span class="hex"><i class="sw" style="background:#F4F8F9"></i><code>#F4F8F9</code></span>、辅助灰青 <span class="hex"><i class="sw" style="background:#6A7C84"></i><code>#6A7C84</code></span>。</dd>
+      <dt>标题字体</dt>
+      <dd>朱雀仿宋 Zhuque Fangsong Regular（仿宋骨架，清瘦而有图版说明的秩序感），大标题三行左对齐 78px，前两行墨色，第三行“看到的正好相反。”珊瑚；小标题同字体 46px 深青绿；报头、金句、列表引导词、署名与页脚左侧同字体。</dd>
+      <dt>正文字体</dt>
+      <dd>悠哉字体 Yozai Regular 34px、行高 1.92、字距 .02em（略带手写笔意，但笔画清楚）；列表正文 32px；英文眉题、日期、小节编号与页脚右侧用 IBM Plex Mono Medium。</dd>
+      <dt>版式</dt>
+      <dd>1080px 宽，左右各一条 36px 镶嵌柱，正文左右留白 92px 的单栏。顶部报头下接细线，左侧小方砖加“每日洞见”，右侧日期。大标题下是带砖缝边框的全宽主图，图下用两组小色块对照“分开”与“合拢”。小标题为珊瑚编号 + 深青绿标题 + 一条重复方砖虚线。关键金句做成浅色横板，左缘青绿竖条、右缘珊瑚竖条，表示同一句话的两端来自不同分组。解释力两条案例做成浅色托盘卡片，左侧一条竖向砖缝。结尾金句沿用同一横板。署名右对齐珊瑚。页脚细线上左置 winnielu、右置“每日洞见 · 2026-12-26 · DNA #021”。</dd>
+      <dt>插图画法</dt>
+      <dd>AI 生成的俯视马赛克托盘（细方砖、灰缝、石质边框，无任何文字数字），置于大标题下方、正文之前，装在砖缝边框中。画面左侧上下两只浅盘，盘内青绿砖明显多于珊瑚砖；右侧一道深色隔线之后，是一只更大的合池，池内珊瑚砖明显多于青绿砖，表现分组占优与合并后反转。两侧镶嵌柱、图框砖缝、标题虚线与列表侧条由 HTML/CSS 绘制。</dd>
+      </dl>
+    </section>
+
+    <section class="sec" id="sources">
+      <div class="sec-label"><h2>出处</h2></div>
+      <ol class="sources">
+      <li>Simpson, Journal of the Royal Statistical Society Series B 13(2) (1951)</li>
+      <li>Bickel, Hammel &amp; O'Connell, Science 187(4175) (1975)</li>
+      <li>Charig et al., BMJ 292(6524) (1986)</li>
+      <li>Julious &amp; Mullee, BMJ 309 (1994)</li>
+      </ol>
+    </section>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>winnielu</span><span>每日洞见 · 2026-12-26 · DNA #021</span></div></footer>
+</body>
+</html>
