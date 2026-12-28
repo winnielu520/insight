@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发电机悖论 · DNA #023 · 每日洞见存档</title>
+<style>
+:root{
+  --bg:#F6F5F2; --panel:#FFFFFF; --ink:#1F1E1B; --ink2:#3B3934; --muted:#77736B;
+  --line:#E4E1DA; --line2:#D3CFC6; --accent:#2B2A27;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;
+  font-feature-settings:"kern";-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #8a857b;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.12em;font-weight:600}
+.brand small{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--muted);margin-left:10px;font-weight:400}
+.head-meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* index */
+.intro{padding:56px 0 36px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:0 0 10px;letter-spacing:.04em}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;padding-bottom:72px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#eceae5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .thumb{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 16px 30px -16px rgba(0,0,0,.4)}
+.thumb .badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#222;font-size:11px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;line-height:1.5;font-variant-numeric:tabular-nums}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:16px 0 6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .meta .dna-tag{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 8px;font-size:11.5px;letter-spacing:.08em;line-height:1.7}
+.card .field{font-size:13px;color:var(--muted);margin-top:2px}
+.nw{white-space:nowrap}
+.card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.card h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px;letter-spacing:.02em}
+.card .hook{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:22px}
+
+/* detail */
+.issue-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.issue-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.issue-nav a,.issue-nav span.disabled{font-size:14px;color:var(--ink2);white-space:nowrap}
+.issue-nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.issue-nav span.disabled{color:#B5B1A8}
+.pn{display:flex;gap:22px;align-items:center}
+.pn .mid{color:var(--line2)}
+.back{font-family:var(--serif);letter-spacing:.08em}
+
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding-top:36px;padding-bottom:64px;align-items:start}
+.viewer{position:sticky;top:80px}
+.viewer-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.viewer-bar a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+.viewer-bar a:hover{color:var(--ink)}
+.frame{height:calc(100vh - 124px);min-height:420px;overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#ECEAE5;
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 30px -20px rgba(0,0,0,.4);scrollbar-width:thin}
+.frame img{width:100%;height:auto;cursor:zoom-in}
+.viewer-bar .mobile-only{display:none}
+
+.content{min-width:0}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kicker .dna-no{color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em}
+.title{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.3;margin:12px 0 6px;letter-spacing:.03em}
+.subtitle{margin:0;color:var(--ink2);font-size:15px}
+.sec{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sec-label h2{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--muted);margin:0}
+.sec-label .note{font-size:12px;color:#9a958c}
+
+.prose{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.prose p{margin:0 0 1em}
+.prose .lead{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin:0 0 1.2em;letter-spacing:.02em}
+.prose h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.9em 0 .7em;letter-spacing:.04em}
+.prose h3::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line2);vertical-align:middle;margin-right:10px;margin-bottom:4px}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.25em 0;padding-left:.2em}
+.prose li::marker{color:#9a958c}
+.prose strong{font-weight:700}
+.prose .signoff{text-align:right;color:var(--ink2);margin-top:1.6em;font-family:var(--serif);letter-spacing:.04em}
+
+.dna{margin:0;display:grid;grid-template-columns:6.2em 1fr;column-gap:18px}
+.dna dt{font-size:14px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);letter-spacing:.06em}
+.dna dd{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink2)}
+.hex{white-space:nowrap}
+.sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .1em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.6)}
+.hex code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+
+.sources{margin:0;padding-left:1.4em;font-size:15px;line-height:1.9;color:var(--ink2)}
+.sources li{margin:.3em 0;padding-left:.2em}
+.sources li::marker{color:#9a958c;font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{gap:32px}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .detail{grid-template-columns:1fr;gap:36px;padding-top:24px}
+  .viewer{position:static}
+  .frame{height:68vh;min-height:320px}
+  .viewer-bar .desktop-only{display:none}
+  .viewer-bar .mobile-only{display:inline}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .intro{padding:36px 0 26px}
+  .intro h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h2{font-size:18px}
+  .card .hook{font-size:13px}
+  .card .meta{font-size:12px;gap:3px 8px;margin-top:12px}
+
+  .title{font-size:30px}
+  .prose{font-size:16px}
+  .prose .lead{font-size:20px}
+  .dna{grid-template-columns:1fr;row-gap:0}
+  .dna dt{border-top:1px solid var(--line);padding:14px 0 2px;font-weight:600;color:var(--ink)}
+  .dna dd{border-top:0;padding:0 0 12px}
+  .issue-nav .wrap{height:50px}
+  .pn{gap:12px}
+  .issue-nav a,.issue-nav span.disabled{font-size:13px}
+  .site-foot .wrap{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<nav class="issue-nav"><div class="wrap">
+  <a class="back" href="../index.html">← 返回目录</a>
+  <div class="pn"><a href="022.html" title="2026-12-27 隐藏剖面">← 上一期 #022</a><span class="mid">|</span><span class="disabled">下一期 →</span></div>
+</div></nav>
+<main class="wrap detail">
+  <aside class="viewer">
+    <div class="viewer-bar"><span>长图 · 1080×6449</span>
+      <a class="desktop-only" href="../images/2026-12-28-发电机悖论-long.png" target="_blank" rel="noopener">点击图片查看原图 ↗</a>
+      <a class="mobile-only" href="../images/2026-12-28-发电机悖论-long.png" target="_blank" rel="noopener">打开原图 ↗</a></div>
+    <div class="frame"><a href="../images/2026-12-28-发电机悖论-long.png" target="_blank" rel="noopener" title="点击查看原图"><img src="../images/2026-12-28-发电机悖论-long.png" alt="2026-12-28 发电机悖论 完整长图" width="1080" height="6449"></a></div>
+  </aside>
+  <article class="content">
+    <div class="kicker"><span class="dna-no">DNA #023</span><time datetime="2026-12-28">2026-12-28</time><span>领域：历史 / 经济学</span></div>
+    <h1 class="title">发电机悖论</h1>
+
+    <section class="sec" id="body">
+      <div class="sec-label"><h2>正文</h2></div>
+      <div class="prose">
+<p class="lead">新技术本身很少直接提高生产率，重新设计干活的方式才会。</p>
+<h3>它挑战了什么假设</h3>
+<p>我们通常以为：机器更好，产出就更高；技术一到位，效率自然上来。</p>
+<p>所以一项技术铺开多年、数据却纹丝不动，人们会怀疑是技术被高估了。</p>
+<p><strong>很多时候，技术早就到了，等的是组织跟着改。</strong></p>
+<h3>为什么成立</h3>
+<p>经济史学家保罗·戴维（Paul David）在 1990 年的论文《发电机与计算机》（The Dynamo and the Computer，American Economic Review 80(2)）里，拿电力做了对照。</p>
+<p>沃伦·迪瓦恩（Warren Devine）1983 年在 Journal of Economic History 上的考证（From Shafts to Wires）给出了时间线：</p>
+<ul>
+  <li>1899 年，电动机只占美国工厂机器动力的不到 5%；</li>
+  <li>1909 年约 25%，1929 年约 78%。</li>
+</ul>
+<p>早期工厂大多只是把蒸汽机换成一台大电动机，照旧用天轴和皮带（贯穿厂房的长转轴，靠皮带带动每台机器）。车间布局和工序都没变，好处很有限。</p>
+<p>后来才流行"每台机器配一台小电机"。厂房不必再围着转轴建，可以改成单层、按工序排列、采光更好，机器也能随时挪动。</p>
+<p>迪瓦恩统计，美国制造业每工时产出在 1919 年前年均增长约 1.3%，之后约 3.1%。这时离电动机第一次进工厂，已经过去三十多年。</p>
+<h3>解释力</h3>
+<ul>
+  <li><strong>计算机时代的"索洛悖论"</strong>：1987 年，经济学家罗伯特·索洛在《纽约时报书评》上写道："到处都看得见计算机时代，唯独生产率统计里看不见。"美国生产率要到 1990 年代后半期才明显加速。</li>
+  <li><strong>同样买电脑，结果不同</strong>：布雷斯纳汉、布林约尔松和希特（Quarterly Journal of Economics，2002）研究一批美国大企业发现，把信息技术投资和分权的工作组织、员工技能投资一起做的企业，生产率提升更大。</li>
+</ul>
+<p>布林约尔松、罗克和赛弗森（American Economic Journal: Macroeconomics，2021）把这叫"生产率 J 曲线"：前期在培训、改流程上的投入很难被统计成产出，数字先往下沉，后往上翘。</p>
+<h3>预测力</h3>
+<ul>
+  <li>生成式 AI 已经很普及、宏观生产率却迟迟不涨时，别急着断定它"没用"。按 J 曲线，前期改造会先压低测得的生产率。</li>
+  <li>同一行业里，先拉开差距的，会是重排了流程、岗位和考核方式的公司；只买了工具的公司，差距不大。</li>
+  <li>判断方法：看一家机构用上新工具后，有没有删掉旧步骤、改了由谁拍板。流程图和以前一模一样，就预期收益很小。</li>
+</ul>
+<h3>结尾</h3>
+<p><strong>换掉发动机容易，拆掉天轴难；收益藏在第二件事里。</strong></p>
+<p class="signoff">—— winnielu</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dna">
+      <div class="sec-label"><h2>视觉 DNA</h2></div>
+      <dl class="dna">
+      <dt>参考来源</dt>
+      <dd>① 1920—30 年代美国“机器时代”装饰艺术（Art Deco）发电站与工业海报里的旭日放射纹、阶梯形轮廓；② 迪瓦恩论文标题 From Shafts to Wires 所说的天轴—皮带车间与“单机单电机”车间；③ 布林约尔松等人的生产率 J 曲线。</dd>
+      <dt>我的转化</dt>
+      <dd>不照搬任何一张 Deco 海报。主图把同一座工厂劈成两半：左边一台大电动机仍拖着天轴和成排皮带，昏暗拥挤；右边单层锯齿天窗厂房，每台机器自带小电机，明亮成线，表现“技术到了，组织还没改”。旭日放射纹被拆成三处小部件：报头扇形徽、金句黑漆块右侧的放射纹、结尾的电机徽章。在“预测力”前插一条先沉后翘的黄铜 J 曲线分隔线，不标数字，只作版式上的转折。</dd>
+      <dt>风格流派</dt>
+      <dd>机器时代装饰艺术 × 车间改造对照图 × J 曲线分隔线的黑漆—象牙编辑长图；外框黑漆细竖纹，内页象牙纸，黄铜双线与阶梯形编号牌建立秩序。</dd>
+      <dt>配色</dt>
+      <dd>黑漆 <span class="hex"><i class="sw" style="background:#15130F"></i><code>#15130F</code></span>、象牙纸 <span class="hex"><i class="sw" style="background:#FAF5EA"></i><code>#FAF5EA</code></span>、浅象牙卡片 <span class="hex"><i class="sw" style="background:#F3EBDB"></i><code>#F3EBDB</code></span>、黄铜 <span class="hex"><i class="sw" style="background:#B8913F"></i><code>#B8913F</code></span>、亮黄铜 <span class="hex"><i class="sw" style="background:#D9B865"></i><code>#D9B865</code></span>、铜绿 <span class="hex"><i class="sw" style="background:#2F6A5C"></i><code>#2F6A5C</code></span>、牛血红 <span class="hex"><i class="sw" style="background:#7E2B26"></i><code>#7E2B26</code></span>、正文 <span class="hex"><i class="sw" style="background:#2A2620"></i><code>#2A2620</code></span>、灰褐 <span class="hex"><i class="sw" style="background:#8A7B62"></i><code>#8A7B62</code></span>、细线 <span class="hex"><i class="sw" style="background:#D8C9A8"></i><code>#D8C9A8</code></span>。</dd>
+      <dt>标题字体</dt>
+      <dd>思源黑体 Noto Sans SC Bold 700，横向压缩到 86%，做成装饰艺术时期的高瘦字形；大标题三行 82px，前两行黑漆，第三行牛血红；小标题同字体 42px 铜绿；金句同字体 44px。拉丁字母：Poiret One（报头英文、FROM SHAFTS TO WIRES），Limelight（日期、罗马数字编号、页脚署名）。</dd>
+      <dt>正文字体</dt>
+      <dd>霞鹜新致宋 LXGW Neo ZhiSong Regular 34px、行高 1.86、字距 .02em；列表 33px；加粗用牛血红 + 半高亮黄铜底纹。</dd>
+      <dt>版式</dt>
+      <dd>1080px 宽，黑漆外框（细竖纹）包象牙内页，黄铜实线 + 内缩细线双框，上两角黄铜直角饰。报头：左扇形放射徽 + “每日洞见” + DAILY INSIGHT，右 NO. 023 与日期，下方双线。标题上方 Poiret One 字距拉开的引题夹在黄铜双线间。主图装在黑漆黄铜框内。小标题 = 黑漆阶梯形罗马数字牌 + 铜绿标题 + 黑/黄铜双线。金句为黑漆块，左缘黄铜竖条，右侧半隐放射纹。时间线和预测用黄铜菱形项目符号；解释力案例为浅象牙卡片，左缘铜绿竖条带阶梯角。预测力前一条黄铜 J 曲线分隔。结尾电机徽章居中，署名右对齐牛血红；页脚黑漆底，左 winnielu，右“每日洞见 · 2026-12-28 · DNA #023”。</dd>
+      <dt>插图画法</dt>
+      <dd>AI 生成两张无文字的装饰艺术水粉 + 炭笔点刻插图：主图（4:3）为左右对照的工厂内景，顶部旭日放射纹，阶梯形黄铜边框，置于大标题下方；徽章图（1:1）为阶梯八角框内的单台小电动机，放射纹衬底，置于“结尾”小标题下，边缘径向渐隐。J 曲线、编号牌、放射纹与角饰由 HTML/CSS/SVG 绘制。</dd>
+      </dl>
+    </section>
+
+    <section class="sec" id="sources">
+      <div class="sec-label"><h2>出处</h2></div>
+      <ol class="sources">
+      <li>David, American Economic Review 80(2) (1990)</li>
+      <li>Devine, Journal of Economic History 43(2) (1983)</li>
+      <li>Solow, New York Times Book Review, July 12 (1987)</li>
+      <li>Bresnahan, Brynjolfsson &amp; Hitt, Quarterly Journal of Economics 117(1) (2002)</li>
+      <li>Brynjolfsson, Rock &amp; Syverson, American Economic Journal: Macroeconomics 13(1) (2021)</li>
+      </ol>
+    </section>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>winnielu</span><span>每日洞见 · 2026-12-28 · DNA #023</span></div></footer>
+</body>
+</html>
